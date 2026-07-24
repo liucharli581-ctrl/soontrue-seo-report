@@ -1870,12 +1870,6 @@ function switchTab(group,idx){
   });
 }
 
-document.querySelectorAll('.acc-header').forEach(h=>{
-  h.addEventListener('click',()=>{
-    const item=h.closest('.acc-item');
-    if(item)toggleAcc(item.id);
-  });
-});
 
 const {animate,stagger,scroll,spring,linear,easeInOut}=window.Motion||{};
 
