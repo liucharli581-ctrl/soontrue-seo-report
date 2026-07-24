@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>松川设备 · SEO & SEM 增长蓝图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#0a1f3d;
+    --ink-rgb:10,31,61;
+    --paper:#f1f3f5;
+    --paper-rgb:241,243,245;
+    --paper-tint:#e4e8ec;
+    --ink-tint:#152a4a;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --serif-en:"Playfair Display","Source Serif 4",Georgia,serif;
+    --serif-body-en:"Source Serif 4",Georgia,serif;
+    --serif-zh:"Noto Serif SC",source-han-serif-sc,serif;
+    --sans-zh:"Noto Sans SC",source-han-sans-sc,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--sans-zh);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  canvas.bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;transition:opacity 1.2s ease}
+  canvas#bg-light{opacity:0}
+  canvas#bg-dark{opacity:1}
+  body.light-bg canvas#bg-light{opacity:1}
+  body.light-bg canvas#bg-dark{opacity:0}
+  #deck{position:fixed;inset:0;width:10000vw;height:100vh;display:flex;flex-wrap:nowrap;transition:transform .9s cubic-bezier(.77,0,.175,1);z-index:10;will-change:transform}
+  .slide{width:100vw;height:100vh;flex:0 0 100vw;position:relative;padding:6vh 6vw 10vh 6vw;display:flex;flex-direction:column;overflow:hidden}
+  .slide.light{color:var(--ink);background:var(--paper)}
+  .slide.dark{color:var(--paper);background:var(--ink)}
+  .slide::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:background .7s ease}
+  .slide.light::before{background:rgba(var(--paper-rgb),.78);backdrop-filter:blur(3px)}
+  .slide.dark::before{background:rgba(var(--ink-rgb),.78);backdrop-filter:blur(3px)}
+  .slide.hero.light::before{background:rgba(var(--paper-rgb),.16);backdrop-filter:none}
+  .slide.hero.dark::before{background:rgba(var(--ink-rgb),.12);backdrop-filter:none}
+  .slide.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .slide.hero.light::after{background:linear-gradient(180deg,rgba(var(--paper-rgb),.28) 0%,rgba(var(--paper-rgb),0) 14%,rgba(var(--paper-rgb),0) 86%,rgba(var(--paper-rgb),.28) 100%)}
+  .slide.hero.dark::after{background:linear-gradient(180deg,rgba(var(--ink-rgb),.32) 0%,rgba(var(--ink-rgb),0) 14%,rgba(var(--ink-rgb),0) 86%,rgba(var(--ink-rgb),.32) 100%)}
+  .chrome{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  .chrome .left,.chrome .right{display:flex;gap:2.4em;align-items:center}
+  .chrome .sep{width:40px;height:1px;background:currentColor;opacity:.4}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+  .foot .title{font-family:var(--serif-zh);font-weight:400;letter-spacing:.05em;text-transform:none;opacity:.75;font-size:13px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:6px 14px;border:1px solid currentColor;opacity:.85}
+  .rule{width:100%;height:1px;background:currentColor;opacity:.25;margin:3vh 0}
+  .rule.v{width:1px;height:100%;margin:0}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:2.6vh}
+  .display{font-family:var(--serif-en);font-weight:700;font-size:11vw;line-height:.92;letter-spacing:-.025em}
+  .display-zh{font-family:var(--serif-zh);font-weight:700;font-size:7.8vw;line-height:1.04;letter-spacing:-.005em}
+  .h1-zh{font-family:var(--serif-zh);font-weight:700;font-size:4.6vw;line-height:1.12;letter-spacing:-.005em}
+  .h2-zh{font-family:var(--serif-zh);font-weight:600;font-size:3.2vw;line-height:1.2;letter-spacing:0}
+  .h3-zh{font-family:var(--serif-zh);font-weight:500;font-size:1.9vw;line-height:1.35}
+  .body-zh{font-family:var(--sans-zh);font-weight:400;font-size:max(15px,1.22vw);line-height:1.75;opacity:.82;letter-spacing:.01em}
+  .body-serif{font-family:var(--serif-zh);font-weight:400;font-size:max(15px,1.3vw);line-height:1.65;opacity:.88}
+  .lead{font-family:var(--serif-zh);font-weight:400;font-size:1.9vw;line-height:1.4;opacity:.85}
+  .meta{font-family:var(--mono);font-size:max(11px,.88vw);letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+  .big-num{font-family:var(--serif-en);font-weight:800;font-size:10vw;line-height:.85;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .mid-num{font-family:var(--serif-en);font-weight:700;font-size:5.5vw;line-height:.88;letter-spacing:-.02em;font-feature-settings:"tnum"}
+  .ghost{font-family:var(--serif-en);font-weight:900;font-size:34vw;line-height:.8;opacity:.06;letter-spacing:-.04em;position:absolute;font-feature-settings:"tnum"}
+  em{font-style:italic;font-family:var(--serif-en)}
+  .en{font-family:var(--serif-en);font-style:italic;font-weight:500}
+  .col{display:flex;flex-direction:column;gap:2.4vh}
+  .row{display:flex;align-items:center;gap:3vw}
+
+  .grid-6{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:4vw 6vw;flex:1;align-content:center;padding:2vh 0}
+  .grid-9{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3vh 4vw;flex:1;align-content:center}
+  .grid-4{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:4vh 6vw;flex:1;align-content:center}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;flex:1;align-content:center}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4vw;flex:1;align-items:center}
+  .split-55{display:grid;grid-template-columns:55fr 45fr;gap:5vw;flex:1;align-items:stretch}
+  .fill{flex:1}
+  .center{align-items:center;justify-content:center;text-align:center}
+  .bottom-left{position:absolute;left:6vw;bottom:9vh;max-width:50vw}
+  .bottom-right{position:absolute;right:6vw;bottom:9vh;max-width:50vw;text-align:right}
+  .top-right{position:absolute;right:6vw;top:6vh;text-align:right}
+  .stat{display:flex;flex-direction:column;gap:1vh;align-items:flex-start}
+  .stat .n{font-family:var(--serif-en);font-weight:800;font-size:8vw;line-height:.88;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .stat .l{font-family:var(--sans-zh);font-size:max(13px,1.05vw);opacity:.7;margin-top:1vh;font-weight:400;line-height:1.5}
+  .stat .m{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.5;margin-bottom:.2vh}
+  .callout{padding:3vh 2.4vw;border-left:3px solid currentColor;position:relative;font-family:var(--serif-zh);font-size:max(15px,1.2vw);line-height:1.55;opacity:.92}
+  .slide.light .callout{background:rgba(var(--ink-rgb),.05)}
+  .slide.dark .callout{background:rgba(var(--paper-rgb),.06)}
+  .callout .cite{display:block;margin-top:1.6vh;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+  .callout .q-big{font-family:var(--serif-zh);font-weight:600;font-size:max(17px,1.6vw);line-height:1.42}
+  .plat{display:flex;flex-direction:column;justify-content:flex-end;padding:2vh 0;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
+  .plat .name{font-family:var(--serif-zh);font-weight:700;font-size:1.8vw;margin-bottom:.6vh}
+  .plat .nb{font-family:var(--serif-en);font-weight:700;font-size:3.2vw;letter-spacing:-.02em;line-height:1;font-feature-settings:"tnum"}
+  .plat .sub{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin-top:.6vh}
+  .plat .fill{font-family:var(--sans-zh);font-weight:300;font-size:2.4vw;opacity:.28;letter-spacing:-.01em;line-height:1}
+  .rowline{display:grid;grid-template-columns:1fr 2fr 1fr;gap:2vw;padding:2.2vh 0;border-top:1px solid currentColor;align-items:center;border-color:rgba(127,127,127,.25)}
+  .rowline:last-child{border-bottom:1px solid currentColor;border-color:rgba(127,127,127,.25)}
+  .rowline .k{font-family:var(--serif-zh);font-weight:700;font-size:1.7vw}
+  .rowline .v{font-family:var(--sans-zh);font-weight:400;font-size:max(14px,1.2vw);opacity:.85;line-height:1.55}
+  .rowline .m{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;justify-self:end}
+  .pillar{display:flex;flex-direction:column;gap:1.8vh}
+  .pillar .ic{font-family:var(--serif-en);font-style:italic;font-size:2.6vw;opacity:.45;font-weight:400}
+  .pillar .ic svg{width:2.8vw;height:2.8vw;stroke-width:1.2;opacity:.7}
+  .pillar .t{font-family:var(--serif-zh);font-weight:700;font-size:2.4vw;line-height:1.1}
+  .pillar .d{font-family:var(--sans-zh);font-weight:400;font-size:max(14px,1.1vw);opacity:.76;line-height:1.6}
+
+  .sign{font-family:var(--serif-en);font-style:italic;font-weight:500;font-size:2vw;opacity:.7}
+  .hi{position:relative;display:inline}
+  .slide.dark .hi::after{content:"";position:absolute;left:-.1em;right:-.1em;bottom:-.05em;height:.28em;background:rgba(var(--paper-rgb),.15);z-index:-1}
+  .slide.light .hi::after{content:"";position:absolute;left:-.1em;right:-.1em;bottom:-.05em;height:.28em;background:rgba(var(--ink-rgb),.08);z-index:-1}
+  .ico{width:1em;height:1em;display:inline-block;vertical-align:-.12em;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .ico-lg,.ico-md,.ico-sm{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+  .ico-lg{width:2.6vw;height:2.6vw;stroke-width:1.2;display:inline-block}
+  .ico-md{width:1.8vw;height:1.8vw;stroke-width:1.3;display:inline-block;vertical-align:-.4em}
+  .ico-sm{width:1.1vw;height:1.1vw;stroke-width:1.4;display:inline-block;vertical-align:-.15em;opacity:.7}
+  .img-slot{border:1.5px dashed rgba(127,127,127,.4);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1vh;padding:2vh 2vw;font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.55;position:relative;aspect-ratio:16/9;width:100%;max-height:56vh;margin-inline:auto;box-sizing:border-box}
+  .img-slot::before{content:"";position:absolute;inset:8px;border:1px solid currentColor;opacity:.2}
+  .img-slot .plus{font-size:2vw;font-weight:300;opacity:.5;letter-spacing:0}
+  .img-slot .label{position:relative;z-index:2;text-align:center}
+  .img-slot.r-4x3{aspect-ratio:4/3}
+  .img-slot.r-3x2{aspect-ratio:3/2}
+  .img-slot.r-1x1{aspect-ratio:1/1}
+  .frame-img{overflow:hidden;position:relative;background:rgba(0,0,0,.04);box-sizing:border-box;width:100%;border-radius:4px}
+  .slide.dark .frame-img{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+  .frame-img > img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .frame-img.fit-contain > img{object-fit:contain;object-position:center center}
+  .frame-img.r-16x9{aspect-ratio:16/9;max-height:64vh}
+  .frame-img.r-16x10{aspect-ratio:16/10;max-height:56vh}
+  .frame-img.r-4x3{aspect-ratio:4/3;max-height:56vh}
+  .frame-img.r-3x2{aspect-ratio:3/2;max-height:46vh}
+  .frame-img.r-3x4{aspect-ratio:3/4;max-height:60vh}
+  .frame-img.r-1x1{aspect-ratio:1/1;max-height:50vh}
+  .frame-img.h-16{height:16vh}
+  .frame-img.h-18{height:18vh}
+  .frame-img.h-22{height:22vh}
+  .frame-img.h-26{height:26vh}
+  .frame-img.h-28{height:28vh}
+  .frame-cap{display:flex;justify-content:space-between;align-items:baseline;gap:1vw;margin-top:.8vh;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.72}
+  .frame-cap .pf{font-family:var(--serif-zh);font-weight:600;font-size:max(13px,1vw);letter-spacing:.04em;text-transform:none;opacity:.94}
+  .frame-cap .nb{font-family:var(--serif-en);font-style:italic;font-size:max(15px,1.2vw);letter-spacing:.02em;text-transform:none;opacity:.88}
+  .frame-cap .idx{font-family:var(--mono);opacity:.5}
+  figure.tile{display:flex;flex-direction:column;margin:0;min-width:0}
+  figure.tile > .frame-img{flex:0 0 auto}
+  #nav{position:fixed;left:50%;bottom:2.6vh;transform:translateX(-50%);z-index:30;display:flex;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #nav .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s ease;border:0;padding:0}
+  #nav .dot:hover{background:rgba(255,255,255,.5);transform:scale(1.15)}
+  #nav .dot.active{background:rgba(255,255,255,.95);width:22px;border-radius:999px}
+  body.light-bg #nav{background:rgba(255,255,255,.25)}
+  body.light-bg #nav .dot{background:rgba(var(--ink-rgb),.25)}
+  body.light-bg #nav .dot.active{background:rgba(var(--ink-rgb),.9)}
+  #hint{position:fixed;bottom:3vh;right:3vw;z-index:30;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.4;mix-blend-mode:difference;color:#aaa}
+  .frame{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .frame.grid-2-7-5,
+  .frame.grid-2-6-6,
+  .frame.grid-2-8-4,
+  .frame.grid-3-3,
+  .frame.grid-6{display:grid}
+
+  .h-hero{
+    font-family:var(--serif-zh);
+    font-weight:900;
+    font-size:10vw;
+    line-height:.96;
+    letter-spacing:-.02em;
+  }
+  .h-xl{
+    font-family:var(--serif-zh);
+    font-weight:700;
+    font-size:6.2vw;
+    line-height:1.08;
+    letter-spacing:-.01em;
+  }
+  .h-sub{
+    font-family:var(--serif-zh);
+    font-weight:500;
+    font-size:3.1vw;
+    line-height:1.25;
+    letter-spacing:0;
+    opacity:.7;
+  }
+  .h-md{
+    font-family:var(--serif-zh);
+    font-weight:600;
+    font-size:2.3vw;
+    line-height:1.3;
+  }
+  .h-hero-en,.h-xl-en{font-family:var(--serif-en);letter-spacing:-.025em}
+  .lead{
+    font-family:var(--serif-zh);
+    font-weight:400;
+    font-size:1.75vw;
+    line-height:1.5;
+    opacity:.86;
+  }
+  .meta-row{
+    display:flex;
+    gap:1.2em;
+    align-items:baseline;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:max(12px,.92vw);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    opacity:.6;
+  }
+  .stat-card{
+    display:flex;
+    flex-direction:column;
+    gap:.8vh;
+    align-items:flex-start;
+    padding-top:1.6vh;
+    border-top:1px solid currentColor;
+    border-color:rgba(127,127,127,.3);
+  }
+  .stat-card .stat-label{
+    font-family:var(--mono);
+    font-size:max(10px,.78vw);
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    opacity:.55;
+  }
+  .stat-card .stat-nb{
+    font-family:var(--serif-en);
+    font-weight:800;
+    font-size:5.8vw;
+    line-height:.9;
+    letter-spacing:-.03em;
+    font-feature-settings:"tnum";
+    margin-top:.4vh;
+  }
+  .stat-card .stat-nb .stat-unit{
+    font-family:var(--serif-zh);
+    font-weight:500;
+    font-size:.38em;
+    letter-spacing:0;
+    opacity:.72;
+    margin-left:.14em;
+  }
+  .stat-card .stat-note{
+    font-family:var(--sans-zh);
+    font-weight:400;
+    font-size:max(13px,1.05vw);
+    line-height:1.5;
+    opacity:.72;
+    margin-top:.6vh;
+  }
+  .grid-4 .stat-card .stat-nb{font-size:5vw}
+  .grid-3 .stat-card .stat-nb{font-size:6.8vw}
+  .pipeline-section{
+    margin-top:4.4vh;
+    padding-top:2.8vh;
+    border-top:1px dashed rgba(127,127,127,.32);
+  }
+  .pipeline-section:first-of-type{
+    border-top:0;
+    padding-top:0;
+    margin-top:3vh;
+  }
+  .pipeline-label{
+    font-family:var(--mono);
+    font-size:max(11px,.85vw);
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    opacity:.62;
+    margin-bottom:2.2vh;
+  }
+  .pipeline{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1.2vw;
+  }
+  .pipeline[data-cols="3"]{grid-template-columns:repeat(3,1fr)}
+  .pipeline[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
+  .pipeline[data-cols="6"]{grid-template-columns:repeat(6,1fr)}
+
+  .step{
+    display:flex;
+    flex-direction:column;
+    gap:.8vh;
+    padding-top:1.4vh;
+    border-top:1px solid currentColor;
+    border-color:rgba(127,127,127,.35);
+  }
+  .step-nb{
+    font-family:var(--serif-en);
+    font-style:italic;
+    font-weight:500;
+    font-size:1.15vw;
+    opacity:.45;
+  }
+  .step-title{
+    font-family:var(--sans-zh);
+    font-weight:700;
+    font-size:1.55vw;
+    letter-spacing:.01em;
+    line-height:1.2;
+  }
+  .step-desc{
+    font-family:var(--sans-zh);
+    font-weight:400;
+    font-size:max(12px,.95vw);
+    line-height:1.45;
+    opacity:.72;
+  }
+  .grid-2-7-5{display:grid;grid-template-columns:7fr 5fr;gap:3vw 4vh;align-items:start}
+  .grid-2-6-6{display:grid;grid-template-columns:1fr 1fr;gap:3vw 4vh;align-items:start}
+  .grid-2-8-4{display:grid;grid-template-columns:8fr 4fr;gap:3vw 4vh;align-items:start}
+  .grid-3-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:minmax(0,1fr);
+    gap:2.4vh 2vw;
+  }
+  figure.frame-img{margin:0;display:flex;flex-direction:column;min-width:0}
+  .roadmap-wrap{display:grid;grid-template-columns:1fr 2fr;gap:2.4vw;flex:1;min-height:0;overflow:hidden}
+  .roadmap-data{display:flex;flex-direction:column;gap:1.6vh;padding-right:1.6vw}
+  .rd-title{font-family:var(--mono);font-size:max(11px,.82vw);letter-spacing:.22em;text-transform:uppercase;opacity:.58}
+  .rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 1.2vw}
+  .rd-item{display:flex;flex-direction:column;gap:.3vh;padding:1.2vh 1.2vw;border:1px solid rgba(127,127,127,.16);border-radius:4px}
+  .slide.light .rd-item{background:rgba(var(--ink-rgb),.03)}
+  .slide.dark .rd-item{background:rgba(var(--paper-rgb),.04)}
+  .rd-nb{font-family:var(--serif-en);font-weight:800;font-size:2.6vw;line-height:.9;letter-spacing:-.02em;font-feature-settings:"tnum"}
+  .rd-label{font-family:var(--sans-zh);font-size:max(11px,.74vw);opacity:.68;line-height:1.3}
+  .rd-summary{font-family:var(--sans-zh);font-size:max(12px,.82vw);opacity:.72;line-height:1.55;padding:1.2vh 1.2vw;margin-top:auto;border-top:1px solid rgba(127,127,127,.18)}
+  .roadmap-steps{position:relative;padding-left:2.4vw;display:flex;flex-direction:column;gap:1.8vh;overflow-y:auto}
+  .rs-line{position:absolute;left:.7vw;top:1.6vh;bottom:2.4vh;width:2px;background:linear-gradient(180deg,rgba(127,127,127,.35),rgba(127,127,127,.08));border-radius:1px}
+  .rs-step{display:flex;gap:1.2vw;align-items:flex-start;position:relative}
+  .rs-dot{flex:0 0 1.2vw;width:1.2vw;height:1.2vw;border-radius:50%;margin-top:.6vh;position:relative;z-index:1;background:var(--clr,#3b82f6);border:2px solid transparent;box-shadow:0 0 0 2px rgba(127,127,127,.12)}
+  .slide.light .rs-dot{border-color:rgba(var(--paper-rgb),.6)}
+  .slide.dark .rs-dot{border-color:rgba(var(--ink-rgb),.6)}
+  .rs-card{flex:1;min-width:0}
+  .rs-time{font-family:var(--mono);font-size:max(10px,.7vw);letter-spacing:.18em;text-transform:uppercase;opacity:.52;margin-bottom:.3vh}
+  .rs-title{font-family:var(--serif-zh);font-weight:600;font-size:1.25vw;line-height:1.25;margin-bottom:.5vh}
+  .rs-items{font-family:var(--sans-zh);font-size:max(12px,.8vw);line-height:1.5;opacity:.7;list-style:none;padding:0}
+  .rs-items li{position:relative;padding-left:1em}
+  .rs-items li::before{content:"--";position:absolute;left:0;opacity:.3}
+  .rs-items li+li{margin-top:.2vh}
+  .img-cap{display:block;margin-top:.8vh;font-family:var(--mono);font-size:max(10px,.8vw);letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+  .callout-src{display:block;margin-top:1.6vh;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+  .chrome{font-family:var(--mono);font-size:max(11px,.78vw);letter-spacing:.2em;text-transform:uppercase;opacity:.62}
+  .foot{font-family:var(--mono);font-size:max(11px,.78vw);letter-spacing:.18em;text-transform:uppercase;opacity:.5}
+  [data-anim]{opacity:1}
+  body.motion-ready [data-anim]{opacity:0}
+  body.motion-ready [data-anim="left"]{transform:translateX(-24px)}
+  body.motion-ready [data-anim="right"]{transform:translateX(24px)}
+  body.motion-ready [data-anim="line"]{opacity:0;transform:translateY(10px)}
+  body.motion-ready [data-animate="pipeline"] [data-anim]{opacity:.15}
+  @media (max-width:900px){
+    .display{font-size:16vw}
+    .display-zh{font-size:12vw}
+    .h1-zh{font-size:7vw}
+    .h-hero{font-size:14vw}
+    .h-xl{font-size:9vw}
+    .pipeline{grid-template-columns:repeat(2,1fr)}
+    .grid-2-7-5,.grid-2-6-6,.grid-2-8-4{grid-template-columns:1fr}
+    .roadmap-wrap{grid-template-columns:1fr;gap:3vh}
+    .roadmap-steps{padding-left:6vw}
+    .rs-line{left:2.5vw}
+    .rs-dot{width:3.2vw;height:3.2vw;flex:0 0 3.2vw}
+    .rd-nb{font-size:6vw}
+    .rs-title{font-size:3vw}
+    .rs-items{font-size:2.4vw}
+  }
+
+  .accordion{display:flex;flex-direction:column;gap:1.2vh;flex:1;overflow-y:auto;padding-right:.4vw}
+  .acc-item{border-bottom:1px solid rgba(127,127,127,.2)}
+  .acc-header{display:flex;justify-content:space-between;align-items:center;padding:1.4vh 1.2vw;cursor:pointer;font-family:var(--serif-zh);font-weight:600;font-size:1.5vw;line-height:1.3;transition:background .2s;user-select:none;border-radius:4px 4px 0 0}
+  .acc-header:hover{background:rgba(127,127,127,.06)}
+  .acc-header .arrow{font-family:var(--mono);font-size:.9vw;opacity:.5;transition:transform .25s ease;flex-shrink:0}
+  .acc-item.open .acc-header .arrow{transform:rotate(90deg)}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 1.2vw}
+  .acc-item.open .acc-body{max-height:80vh;padding:1.2vh 1.2vw 2vh}
+  .kw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6vh .8vw}
+  .kw-tag{display:flex;justify-content:space-between;align-items:center;padding:.5vh .8vw;border-radius:3px;font-family:var(--sans-zh);font-size:max(12px,.78vw);line-height:1.4;background:rgba(127,127,127,.07)}
+  .kw-tag .kw-name{font-weight:500}
+  .kw-tag .kw-meta{font-family:var(--mono);font-size:max(9px,.58vw);opacity:.6;display:flex;gap:.6em;flex-shrink:0}
+  .kw-tag .kw-kd{display:inline-block;padding:1px 6px;border-radius:3px;font-size:max(8px,.52vw);font-weight:600}
+  .kw-tag .kw-kd.easy{color:#22c55e;background:rgba(34,197,94,.12)}
+  .kw-tag .kw-kd.medium{color:#f59e0b;background:rgba(245,158,11,.12)}
+  .kw-tag .kw-kd.hard{color:#ef4444;background:rgba(239,68,68,.12)}
+  .kw-tag .kw-vol{opacity:.55}
+  .slide.dark .kw-tag{background:rgba(255,255,255,.06)}
+  .diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:2vh 2.4vw;flex:1;align-content:center}
+  .diff-card{padding:2vh 1.6vw;border:1px solid rgba(127,127,127,.16);border-radius:6px;display:flex;flex-direction:column;gap:1.2vh}
+  .slide.dark .diff-card{background:rgba(255,255,255,.04)}
+  .slide.light .diff-card{background:rgba(0,0,0,.03)}
+  .diff-label{font-family:var(--mono);font-size:max(10px,.7vw);letter-spacing:.2em;text-transform:uppercase;opacity:.55;display:flex;justify-content:space-between;align-items:center}
+  .diff-score{font-family:var(--serif-en);font-weight:800;font-size:4.5vw;line-height:.9;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .diff-score .diff-total{font-size:.35em;opacity:.45;font-weight:500;margin-left:.1em}
+  .difficulty-bar{display:flex;gap:3px;height:8px;border-radius:4px;overflow:hidden;width:100%}
+  .difficulty-bar .seg{flex:1;border-radius:2px;transition:all .4s ease}
+  .difficulty-bar .seg.filled{background:currentColor}
+  .difficulty-bar .seg.empty{background:rgba(127,127,127,.12)}
+  .difficulty-bar.seg-10 .seg:nth-child(-n+3).filled{background:#22c55e}
+  .difficulty-bar.seg-10 .seg:nth-child(4).filled{background:#84cc16}
+  .difficulty-bar.seg-10 .seg:nth-child(5).filled{background:#a3e635}
+  .difficulty-bar.seg-10 .seg:nth-child(6).filled{background:#facc15}
+  .difficulty-bar.seg-10 .seg:nth-child(7).filled{background:#f59e0b}
+  .difficulty-bar.seg-10 .seg:nth-child(n+8).filled{background:#ef4444}
+  .comp-table{display:flex;flex-direction:column;flex:1;min-height:0}
+  .comp-header,.comp-row{display:grid;grid-template-columns:2.2fr 1fr 1.5fr 1.5fr 1.2fr;gap:.6vw;padding:1.6vh 1.2vw;align-items:center;border-bottom:1px solid rgba(127,127,127,.12)}
+  .comp-header{font-family:var(--mono);font-size:max(10px,.65vw);letter-spacing:.16em;text-transform:uppercase;opacity:.5;border-bottom:2px solid rgba(127,127,127,.3)}
+  .comp-row{cursor:pointer;transition:background .2s;border-radius:4px;font-size:max(13px,.82vw)}
+  .comp-row:hover{background:rgba(127,127,127,.06)}
+  .comp-row.active{background:rgba(59,130,246,.1);outline:1px solid rgba(59,130,246,.3)}
+  .slide.dark .comp-row.active{background:rgba(59,130,246,.15);outline:1px solid rgba(59,130,246,.35)}
+  .comp-name{font-family:var(--serif-zh);font-weight:600;font-size:1.15vw}
+  .comp-dr{font-family:var(--serif-en);font-weight:700;font-size:2vw;line-height:1;letter-spacing:-.02em;font-feature-settings:"tnum"}
+  .comp-val{font-family:var(--sans-zh);font-weight:400;opacity:.82}
+  .comp-rank{font-family:var(--mono);font-size:max(11px,.7vw);text-align:right}
+  .comp-detail{display:none;padding:2vh 1.2vw;gap:1.6vw;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(127,127,127,.1)}
+  .comp-detail.show{display:grid}
+  .comp-detail-item{display:flex;flex-direction:column;gap:.4vh}
+  .comp-detail-label{font-family:var(--mono);font-size:max(9px,.6vw);letter-spacing:.16em;text-transform:uppercase;opacity:.5}
+  .comp-detail-val{font-family:var(--sans-zh);font-size:max(12px,.78vw);opacity:.85;line-height:1.5}
+  .tab-bar{display:flex;gap:0;border-bottom:1px solid rgba(127,127,127,.2);margin-bottom:2.4vh}
+  .tab-btn{padding:1.2vh 1.6vw;font-family:var(--mono);font-size:max(11px,.72vw);letter-spacing:.12em;cursor:pointer;border:0;background:none;color:inherit;opacity:.45;border-bottom:2px solid transparent;transition:all .25s}
+  .tab-btn.active{opacity:1;border-bottom-color:currentColor}
+  .tab-panel{display:none;flex:1;min-height:0}
+  .tab-panel.active{display:block}
+  .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;flex:1;align-content:center}
+  .summary-card{text-align:center;padding:3vh 1vw;border:1px solid rgba(127,127,127,.15);border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:.8vh}
+  .slide.light .summary-card{background:rgba(0,0,0,.02)}
+  .slide.dark .summary-card{background:rgba(255,255,255,.03)}
+  .summary-card .s-nb{font-family:var(--serif-en);font-weight:800;font-size:5vw;line-height:.88;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .summary-card .s-label{font-family:var(--sans-zh);font-size:max(13px,.85vw);opacity:.68;line-height:1.4}
+</style>
+</head>
+<body>
+
+<canvas id="bg-dark" class="bg"></canvas>
+<canvas id="bg-light" class="bg"></canvas>
+<div id="hint">← → 翻页 · ESC 索引</div>
+
+<div id="deck">
+
+<!-- ===== SLIDE 1 · Cover (hero dark) ===== -->
+<section class="slide hero dark">
+  <div class="chrome">
+    <div>Soontrue · 松川设备</div>
+    <div>01 / 35</div>
+  </div>
+  <div class="frame" style="display:grid; gap:4vh; align-content:center; min-height:80vh">
+    <div class="frame-img r-3x2" style="width:12vw;height:12vh;margin-bottom:2vh"><img src="images/01-logo.png" alt="Soontrue"></div>
+    <div class="kicker" data-anim>包装自动化 · 2026</div>
+    <h1 class="h-hero" style="white-space:nowrap" data-anim>松川设备</h1>
+    <h2 class="h-sub" data-anim>SEO & SEM 增长蓝图</h2>
+    <p class="lead" style="max-width:55vw" data-anim>
+      从 DR 7 到 DR 18+，从月流量 64 到 2,000+ 的 12 个月增长路线
+    </p>
+    <div class="meta-row" data-anim>
+      <span>基于 6 份深度调研报告</span><span>·</span><span>30+ 竞争对手分析</span><span>·</span><span>287 关键词库</span>
+    </div>
+  </div>
+  <div class="foot">
+    <div>松川设备 · SEO & SEM 增长蓝图</div>
+    <div>— 2026 —</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 2 · Current Reality / SEO Score (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome">
+    <div>基线 · Baseline</div>
+    <div>02 / 35</div>
+  </div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Baseline · 当前基线</div>
+    <h2 class="h-xl" style="margin-bottom:2vh" data-anim>SEO 现状评分：<em>2.1 / 10</em></h2>
+    <div class="split" style="margin-top:1vh">
+      <div style="display:flex;flex-direction:column;gap:2vh;justify-content:center">
+        <div class="stat-card" data-anim>
+          <div class="stat-label">Domain Rating</div>
+          <div class="stat-nb">7</div>
+          <div class="stat-note">月流量 64 · 50 关键词 · 371 外链域名</div>
+        </div>
+        <div style="display:flex;gap:1.6vw;flex-wrap:wrap" data-anim>
+          <div><i data-lucide="search" style="width:1.4vw;height:1.4vw"></i></div>
+          <div><i data-lucide="file-text" style="width:1.4vw;height:1.4vw"></i></div>
+          <div><i data-lucide="link" style="width:1.4vw;height:1.4vw"></i></div>
+          <div><i data-lucide="smartphone" style="width:1.4vw;height:1.4vw"></i></div>
+          <div><i data-lucide="globe" style="width:1.4vw;height:1.4vw"></i></div>
+          <div><i data-lucide="target" style="width:1.4vw;height:1.4vw"></i></div>
+          <div><i data-lucide="bar-chart-3" style="width:1.4vw;height:1.4vw"></i></div>
+        </div>
+      </div>
+      <div class="diff-grid" style="grid-template-columns:1fr 1fr;align-content:start;gap:1.6vh 1.6vw">
+        <div class="diff-card" data-anim>
+          <div class="diff-label"><span>Tech SEO</span><span>2/10</span></div>
+          <div class="difficulty-bar seg-10">
+            <div class="seg filled"></div><div class="seg filled"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div>
+          </div>
+        </div>
+        <div class="diff-card" data-anim>
+          <div class="diff-label"><span>Content</span><span>2/10</span></div>
+          <div class="difficulty-bar seg-10">
+            <div class="seg filled"></div><div class="seg filled"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div>
+          </div>
+        </div>
+        <div class="diff-card" data-anim>
+          <div class="diff-label"><span>Keywords</span><span>1/10</span></div>
+          <div class="difficulty-bar seg-10">
+            <div class="seg filled"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+          </div>
+        </div>
+        <div class="diff-card" data-anim>
+          <div class="diff-label"><span>Links</span><span>2/10</span></div>
+          <div class="difficulty-bar seg-10">
+            <div class="seg filled"></div><div class="seg filled"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div>
+          </div>
+        </div>
+        <div class="diff-card" data-anim>
+          <div class="diff-label"><span>UX</span><span>4/10</span></div>
+          <div class="difficulty-bar seg-10">
+            <div class="seg filled"></div><div class="seg filled"></div><div class="seg filled"></div><div class="seg filled"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+          </div>
+        </div>
+        <div class="diff-card" data-anim>
+          <div class="diff-label"><span>Multi-lang</span><span>3/10</span></div>
+          <div class="difficulty-bar seg-10">
+            <div class="seg filled"></div><div class="seg filled"></div><div class="seg filled"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div>
+          </div>
+        </div>
+        <div class="diff-card" data-anim>
+          <div class="diff-label"><span>SEM</span><span>1/10</span></div>
+          <div class="difficulty-bar seg-10">
+            <div class="seg filled"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+            <div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div>数据来源 · Ahrefs Site Explorer 2026.07</div>
+    <div>SEO Score: 2.1/10</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 3 · Keyword Universe Overview (light) ===== -->
+<section class="slide light">
+  <div class="chrome">
+    <div>关键词宇宙 · Keyword Universe</div>
+    <div>03 / 35</div>
+  </div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Taxonomy · 关键词分类体系</div>
+    <h2 class="h-xl" style="margin-bottom:2vh" data-anim>287 关键词 · 6 层分类</h2>
+    <div class="grid-3-3" style="flex:0 0 auto">
+      <div class="summary-card" data-anim>
+        <div class="s-nb">18</div>
+        <div class="s-label">Layer 1: Core Commercial<br>avg KD 38 · 商业意图</div>
+      </div>
+      <div class="summary-card" data-anim>
+        <div class="s-nb">89</div>
+        <div class="s-label">Layer 2: Product Terms<br>avg KD 6 · 产品词</div>
+      </div>
+      <div class="summary-card" data-anim>
+        <div class="s-nb">32</div>
+        <div class="s-label">Layer 3: End-of-Line<br>avg KD 11 · 后道包装</div>
+      </div>
+      <div class="summary-card" data-anim>
+        <div class="s-nb">65</div>
+        <div class="s-label">Layer 4: Industry Application<br>avg KD 18 · 行业应用</div>
+      </div>
+      <div class="summary-card" data-anim>
+        <div class="s-nb">36</div>
+        <div class="s-label">Layer 5: Geo/Price<br>avg KD 12 · 地域/价格</div>
+      </div>
+      <div class="summary-card" data-anim>
+        <div class="s-nb">47</div>
+        <div class="s-label">Layer 6: Question/Info<br>avg KD 3 · 信息类</div>
+      </div>
+    </div>
+    <div class="meta-row" style="margin-top:2vh" data-anim>
+      <span>287 keywords total</span><span>·</span><span>87 P0 immediate</span><span>·</span><span>~31,000 US monthly search volume</span>
+    </div>
+  </div>
+  <div class="foot">
+    <div>Page 03 · 关键词宇宙</div>
+    <div>6 Layers · 287 Keywords</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4 · Traffic Potential (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome">
+    <div>流量潜力 · Traffic Potential</div>
+    <div>04 / 35</div>
+  </div>
+  <div class="frame" style="padding-top:5vh">
+    <div class="kicker" data-anim>Potential · 流量潜力</div>
+    <h2 class="h-xl" style="margin-bottom:2vh" data-anim>关键词生态的总流量潜力</h2>
+    <div class="summary-grid">
+      <div class="summary-card" data-anim>
+        <div class="s-nb">287</div>
+        <div class="s-label">关键词总量<br>Total Keywords</div>
+      </div>
+      <div class="summary-card" data-anim>
+        <div class="s-nb">~31K</div>
+        <div class="s-label">美国月搜索量<br>US Monthly Volume</div>
+      </div>
+      <div class="summary-card" data-anim>
+        <div class="s-nb">~74K</div>
+        <div class="s-label">全球月搜索量<br>Global Monthly Volume</div>
+      </div>
+      <div class="summary-card" data-anim>
+        <div class="s-nb">~82K</div>
+        <div class="s-label">总流量潜力<br>Total Traffic Potential</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1.2vw;margin-top:1.6vh;justify-content:center" data-anim>
+      <div class="frame-img r-3x2" style="width:28vw;height:16vh"><img src="images/02-banner.webp" alt="Packaging Line Banner"></div>
+      <div class="frame-img r-3x2" style="width:18vw;height:16vh"><img src="images/07-packing-line.png" alt="Integrated Packing Line"></div>
+    </div>
+    <p class="lead" style="margin-top:2vh;font-size:1.2vw" data-anim>
+      Top 5 opportunities: tertiary packaging (KD2) · premade pouch (KD1) · VFFS (KD8) · flow wrapper (KD10) · what is vffs (KD2)
+    </p>
+  </div>
+  <div class="foot">
+    <div>Page 04 · 流量潜力</div>
+    <div>~82,000 Total Traffic Potential</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 5 · Act II Chapter: Keywords Deep Dive (hero light) ===== -->
+<section class="slide hero light">
+  <div class="chrome">
+    <div>第二幕 · 关键词深潜</div>
+    <div>05 / 35</div>
+  </div>
+  <div class="frame" style="display:grid; gap:6vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>Act II</div>
+    <h1 class="h-hero" style="font-size:8.5vw" data-anim>关键词深潜</h1>
+    <p class="lead" style="max-width:55vw" data-anim>
+      287 个关键词 x 6 层分类体系 · P0/P1/P2 三级优先级
+    </p>
+  </div>
+  <div class="foot">
+    <div>第二幕 · 关键词深潜</div>
+    <div>— · —</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6 · Accordion: Layer 1 Core Commercial (light) ===== -->
+<section class="slide light">
+  <div class="chrome">
+    <div>Layer 1 · 核心商业词</div>
+    <div>06 / 35</div>
+  </div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Layer 1 · Core Commercial Keywords</div>
+    <h2 class="h-xl" style="margin-bottom:1.2vh" data-anim>核心商业词</h2>
+    <p style="font-family:var(--sans-zh);font-size:max(14px,1.1vw);opacity:.7;margin-bottom:1.6vh" data-anim>18 关键词 · 商业意图明确 · 目标首页/品牌页</p>
+    <div class="accordion">
+      <div class="acc-item" id="l1-p0">
+        <div class="acc-header" onclick="toggleAcc('l1-p0')">P0 (6 keywords) <span class="arrow">&gt;</span></div>
+        <div class="acc-body">
+          <div class="kw-grid">
+            <div class="kw-tag"><span class="kw-name">packaging machine manufacturer</span><span class="kw-meta"><span class="kw-kd hard">KD39</span><span class="kw-vol">500/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machines</span><span class="kw-meta"><span class="kw-kd hard">KD39</span><span class="kw-vol">700/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machine</span><span class="kw-meta"><span class="kw-kd hard">KD57</span><span class="kw-vol">1,200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machinery</span><span class="kw-meta"><span class="kw-kd medium">KD26</span><span class="kw-vol">150/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">food packaging machine</span><span class="kw-meta"><span class="kw-kd hard">KD45</span><span class="kw-vol">350/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packing machine</span><span class="kw-meta"><span class="kw-kd hard">KD35</span><span class="kw-vol">400/mo</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item" id="l1-p1">
+        <div class="acc-header" onclick="toggleAcc('l1-p1')">P1 (7 keywords) <span class="arrow">&gt;</span></div>
+        <div class="acc-body">
+          <div class="kw-grid">
+            <div class="kw-tag"><span class="kw-name">industrial packaging machine</span><span class="kw-meta"><span class="kw-kd hard">KD30</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">automatic packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">70/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machinery manufacturer</span><span class="kw-meta"><span class="kw-kd hard">KD50</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging equipment</span><span class="kw-meta"><span class="kw-kd hard">KD35</span><span class="kw-vol">300/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machine supplier</span><span class="kw-meta"><span class="kw-kd hard">KD35</span><span class="kw-vol">150/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging system</span><span class="kw-meta"><span class="kw-kd hard">KD40</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging solution</span><span class="kw-meta"><span class="kw-kd hard">KD30</span><span class="kw-vol">250/mo</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item" id="l1-p2">
+        <div class="acc-header" onclick="toggleAcc('l1-p2')">P2 (5 keywords) <span class="arrow">&gt;</span></div>
+        <div class="acc-body">
+          <div class="kw-grid">
+            <div class="kw-tag"><span class="kw-name">food packaging machine manufacturers</span><span class="kw-meta"><span class="kw-kd hard">KD53</span><span class="kw-vol">250/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machinery manufacturing</span><span class="kw-meta"><span class="kw-kd hard">KD50</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machine factory</span><span class="kw-meta"><span class="kw-kd hard">KD30</span><span class="kw-vol">80/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machine wholesale</span><span class="kw-meta"><span class="kw-kd medium">KD25</span><span class="kw-vol">60/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">packaging machine China</span><span class="kw-meta"><span class="kw-kd hard">KD35</span><span class="kw-vol">100/mo</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div>Page 06 · Layer 1 Core Commercial</div>
+    <div>P0: 6 · P1: 7 · P2: 5</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 7 · Layer 2-A Flow Wrap (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>Layer 2-A · 枕式包装机</div><div>07 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Layer 2-A · Flow Wrap</div>
+    <h2 class="h-xl" style="margin-bottom:0.6vh" data-anim>枕式包装机 Flow Wrap</h2>
+    <p style="font-family:var(--sans-zh);font-size:max(14px,1.1vw);opacity:.7;margin-bottom:1.2vh" data-anim>30 关键词 · Soontrue 核心产品线</p>
+    <div style="display:flex;gap:2vw;flex:1;min-height:0">
+      <div class="accordion" style="flex:1">
+        <div class="acc-item" id="l2a-p0">
+          <div class="acc-header" onclick="toggleAcc('l2a-p0')">P0 (10 keywords) <span class="arrow">&gt;</span></div>
+          <div class="acc-body"><div class="kw-grid">
+            <div class="kw-tag"><span class="kw-name">flow wrapper</span><span class="kw-meta"><span class="kw-kd medium">KD10</span><span class="kw-vol">350/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">flow wrap machine</span><span class="kw-meta"><span class="kw-kd medium">KD15</span><span class="kw-vol">400/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">horizontal flow wrapping machine</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">150/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">horizontal flow wrap machine</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">flow pack machine</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">flow wrapping machine</span><span class="kw-meta"><span class="kw-kd medium">KD6</span><span class="kw-vol">300/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">hffs</span><span class="kw-meta"><span class="kw-kd easy">KD0</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">hffs machine</span><span class="kw-meta"><span class="kw-kd easy">KD0</span><span class="kw-vol">60/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">automatic flow wrapping machine</span><span class="kw-meta"><span class="kw-kd easy">KD4</span><span class="kw-vol">120/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">horizontal form fill seal</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">100/mo</span></span></div>
+          </div></div>
+        </div>
+        <div class="acc-item" id="l2a-p1">
+          <div class="acc-header" onclick="toggleAcc('l2a-p1')">P1 (12 keywords) <span class="arrow">&gt;</span></div>
+          <div class="acc-body"><div class="kw-grid">
+            <div class="kw-tag"><span class="kw-name">flow wrapping equipment</span><span class="kw-meta"><span class="kw-kd medium">KD6</span><span class="kw-vol">100/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">horizontal packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">100/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">pillow packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">80/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">servo flow wrapper</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">80/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">multi-lane flow wrapper</span><span class="kw-meta"><span class="kw-kd easy">KD1</span><span class="kw-vol">60/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">flow pack machine for food</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">50/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">horizontal form fill seal machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">80/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">candy wrapping machine</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">60/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">wrapping machine industrial</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">70/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">flow pack</span><span class="kw-meta"><span class="kw-kd medium">KD12</span><span class="kw-vol">100/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">continuous flow wrapper</span><span class="kw-meta"><span class="kw-kd easy">KD1</span><span class="kw-vol">40/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">intermittent flow wrapper</span><span class="kw-meta"><span class="kw-kd easy">KD0</span><span class="kw-vol">30/mo</span></span></div>
+          </div></div>
+        </div>
+        <div class="acc-item" id="l2a-p2">
+          <div class="acc-header" onclick="toggleAcc('l2a-p2')">P2 (8 keywords) <span class="arrow">&gt;</span></div>
+          <div class="acc-body"><div class="kw-grid">
+            <div class="kw-tag"><span class="kw-name">pillow pack machine</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">50/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">fin seal wrapper</span><span class="kw-meta"><span class="kw-kd easy">KD1</span><span class="kw-vol">40/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">lap seal wrapper</span><span class="kw-meta"><span class="kw-kd easy">KD1</span><span class="kw-vol">35/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">face mask packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">80/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">soap wrapping machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">50/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">chocolate wrapping machine</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">70/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">ice cream packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD6</span><span class="kw-vol">60/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">bread wrapping machine</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">100/mo</span></span></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="frame-img r-3x2" style="width:18vw;flex-shrink:0;margin-top:2vh;height:24vh"><img src="images/03-flow-wrapper.jpg" alt="Flow Wrapper"></div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 07 · Layer 2-A Flow Wrap</div><div>30 Keywords</div></div>
+</section>
+
+<!-- ===== SLIDE 8 · VFFS + Premade Pouch (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>Layer 2-B/C · VFFS + Premade Pouch</div><div>08 / 35</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>Layer 2-B & 2-C · Product Terms</div>
+    <h2 class="h-xl" style="margin-bottom:1.2vh;font-size:4.8vw" data-anim>VFFS + 预制袋</h2>
+    <div class="split" style="gap:2vw;align-items:stretch">
+      <div style="display:flex;flex-direction:column">
+        <div class="h-md" style="margin-bottom:1vh" data-anim>VFFS · 立式包装机 <span style="font-family:var(--mono);font-size:.8vw;opacity:.5">28 kw</span></div>
+        <div class="accordion" style="flex:unset;overflow-y:visible">
+          <div class="acc-item" id="l2b-p0">
+            <div class="acc-header" onclick="toggleAcc('l2b-p0')">P0 (10 keywords) <span class="arrow">&gt;</span></div>
+            <div class="acc-body"><div class="kw-grid">
+              <div class="kw-tag"><span class="kw-name">vertical form fill seal machine</span><span class="kw-meta"><span class="kw-kd medium">KD10</span><span class="kw-vol">450/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vertical form fill seal</span><span class="kw-meta"><span class="kw-kd medium">KD20</span><span class="kw-vol">300/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vffs machine</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">350/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vffs packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">200/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vertical packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD17</span><span class="kw-vol">200/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vffs</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">500/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vffs packaging</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">150/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vffs bagging machine</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">100/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vertical packing machine</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">100/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vertical bagging machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">80/mo</span></span></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="frame-img r-16x9" style="width:100%;height:14vh;margin-top:1vh"><img src="images/04-vffs.jpg" alt="VFFS Machine"></div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="h-md" style="margin-bottom:1vh" data-anim>Premade Pouch <span style="font-family:var(--mono);font-size:.8vw;opacity:.5">15 kw</span></div>
+        <div class="callout" style="padding:1.2vh 1.2vw;margin-bottom:1vh;font-size:max(12px,.9vw)" data-anim>
+          <strong>BEST OPPORTUNITY</strong> — avg KD &lt; 3, zero competition
+        </div>
+        <div class="accordion" style="flex:unset;overflow-y:visible">
+          <div class="acc-item" id="l2c-p0">
+            <div class="acc-header" onclick="toggleAcc('l2c-p0')">P0 (5 keywords) <span class="arrow">&gt;</span></div>
+            <div class="acc-body"><div class="kw-grid">
+              <div class="kw-tag"><span class="kw-name">premade pouch packing machine</span><span class="kw-meta"><span class="kw-kd easy">KD1</span><span class="kw-vol">200/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">premade bag packing machine</span><span class="kw-meta"><span class="kw-kd easy">KD0</span><span class="kw-vol">150/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">premade pouch machine</span><span class="kw-meta"><span class="kw-kd medium">KD6</span><span class="kw-vol">100/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">premade pouch packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">120/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">pre made pouches filling machine</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">100/mo</span></span></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="frame-img r-16x9" style="width:100%;height:14vh;margin-top:1vh"><img src="images/12-premade-pouch.jpg" alt="Premade Pouch Machine"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 08 · VFFS + Premade Pouch</div><div>43 Keywords Combined</div></div>
+</section>
+
+<!-- ===== SLIDE 9 · Layer 3 End-of-Line (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>Layer 3 · 后道/二次包装</div><div>09 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Layer 3 · End-of-Line</div>
+    <h2 class="h-xl" style="margin-bottom:0.6vh" data-anim>后道/二次包装 End-of-Line</h2>
+    <p style="font-family:var(--sans-zh);font-size:max(14px,1.1vw);opacity:.7;margin-bottom:1.2vh" data-anim>32 关键词 · 后道产品线延伸策略</p>
+    <div class="callout" style="margin-bottom:1.2vh;padding:1.2vh 1.6vw;font-size:max(13px,1vw)" data-anim>
+      tertiary packaging (KD2 · 500/mo) is the single best keyword opportunity
+    </div>
+    <div style="display:flex;gap:2vw;flex:1;min-height:0">
+      <div class="accordion" style="flex:1">
+        <div class="acc-item" id="l3-p0">
+          <div class="acc-header" onclick="toggleAcc('l3-p0')">P0 (10 keywords) <span class="arrow">&gt;</span></div>
+          <div class="acc-body"><div class="kw-grid">
+            <div class="kw-tag"><span class="kw-name">tertiary packaging</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">500/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">case packer</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">1,300/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">case packing machine</span><span class="kw-meta"><span class="kw-kd easy">KD4</span><span class="kw-vol">800/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">case erector</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">700/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">box erector</span><span class="kw-meta"><span class="kw-kd medium">KD25</span><span class="kw-vol">400/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">case sealer</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">600/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">cartoning machine</span><span class="kw-meta"><span class="kw-kd easy">KD4</span><span class="kw-vol">400/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">palletizing machine</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">350/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">tray packing machine</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">shrink wrapping machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">300/mo</span></span></div>
+          </div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1vh;width:18vw;flex-shrink:0">
+        <div class="frame-img r-4x3" style="height:11vh"><img src="images/05-case-erector.jpg" alt="Case Erector"></div>
+        <div class="frame-img r-4x3" style="height:11vh"><img src="images/06-palletizing.jpg" alt="Palletizing"></div>
+        <div class="frame-img r-4x3" style="height:11vh"><img src="images/11-carton.jpg" alt="Cartoning Machine"></div>
+        <div class="frame-img r-4x3" style="height:11vh"><img src="images/13-robot-sorter.jpg" alt="Robot Sorter"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 09 · Layer 3 End-of-Line</div><div>32 Keywords</div></div>
+</section>
+
+<!-- ===== SLIDE 10 · Layer 4 Industry Application (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>Layer 4 · 行业应用词</div><div>10 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Layer 4 · Industry Application</div>
+    <h2 class="h-xl" style="margin-bottom:0.6vh" data-anim>行业应用词 Layer 4</h2>
+    <p style="font-family:var(--sans-zh);font-size:max(14px,1.1vw);opacity:.7;margin-bottom:1.2vh" data-anim>65 关键词 · 覆盖食品/烘焙/糖果/冷冻等行业</p>
+    <div style="display:flex;gap:2vw;flex:1;min-height:0">
+      <div class="accordion" style="flex:1">
+        <div class="acc-item" id="l4-p0">
+          <div class="acc-header" onclick="toggleAcc('l4-p0')">P0 (12 important keywords) <span class="arrow">&gt;</span></div>
+          <div class="acc-body"><div class="kw-grid">
+            <div class="kw-tag"><span class="kw-name">biscuit packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD15</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">snack food packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD10</span><span class="kw-vol">300/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">bakery packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">250/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">candy packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">200/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">cookie packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">350/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">frozen food packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD12</span><span class="kw-vol">180/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">meat packaging machine</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">150/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">pet food packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">100/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">grain packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">50/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">nut packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">80/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">tea packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD4</span><span class="kw-vol">100/mo</span></span></div>
+            <div class="kw-tag"><span class="kw-name">spice packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD4</span><span class="kw-vol">50/mo</span></span></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="frame-img r-4x3" style="width:16vw;flex-shrink:0;height:20vh;margin-top:2vh"><img src="images/10-biscuits.jpg" alt="Biscuit Packaging"></div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 10 · Layer 4 Industry Application</div><div>65 Keywords</div></div>
+</section>
+
+<!-- ===== SLIDE 11 · Layer 5+6 Geo/Price + Question/Info (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>Layer 5+6 · 地域/价格 + 问题信息</div><div>11 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Layer 5 & 6 · Long-tail Opportunities</div>
+    <h2 class="h-xl" style="margin-bottom:0.6vh;font-size:5.2vw" data-anim>地域/价格词 + 问题信息词</h2>
+    <p style="font-family:var(--sans-zh);font-size:max(14px,1.1vw);opacity:.7;margin-bottom:1.2vh" data-anim>83 关键词 · 长尾流量 + ToF 内容捕获</p>
+    <div class="split" style="gap:2vw;align-items:stretch">
+      <div style="display:flex;flex-direction:column">
+        <div class="h-md" style="margin-bottom:0.6vh" data-anim>L5 · Geo/Price <span style="font-family:var(--mono);font-size:.8vw;opacity:.5">36 kw</span></div>
+        <div class="accordion" style="flex:unset">
+          <div class="acc-item" id="l5-p0">
+            <div class="acc-header" onclick="toggleAcc('l5-p0')">P0 (10 keywords) <span class="arrow">&gt;</span></div>
+            <div class="acc-body"><div class="kw-grid">
+              <div class="kw-tag"><span class="kw-name">packaging machine price</span><span class="kw-meta"><span class="kw-kd medium">KD10</span><span class="kw-vol">300/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">packaging machine cost</span><span class="kw-meta"><span class="kw-kd medium">KD8</span><span class="kw-vol">200/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">packaging machine for small business</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">150/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">packaging machine near me</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">100/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">packaging machine USA</span><span class="kw-meta"><span class="kw-kd medium">KD15</span><span class="kw-vol">200/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">packaging machine Canada</span><span class="kw-meta"><span class="kw-kd medium">KD10</span><span class="kw-vol">80/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">packaging machine UK</span><span class="kw-meta"><span class="kw-kd medium">KD12</span><span class="kw-vol">100/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">flow wrap machine price</span><span class="kw-meta"><span class="kw-kd easy">KD4</span><span class="kw-vol">80/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">vffs machine price</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">100/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">case packer price</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">60/mo</span></span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="h-md" style="margin-bottom:0.6vh" data-anim>L6 · Question/Info <span style="font-family:var(--mono);font-size:.8vw;opacity:.5">47 kw</span></div>
+        <div class="accordion" style="flex:unset">
+          <div class="acc-item" id="l6-p0">
+            <div class="acc-header" onclick="toggleAcc('l6-p0')">P0 (8 keywords) <span class="arrow">&gt;</span></div>
+            <div class="acc-body"><div class="kw-grid">
+              <div class="kw-tag"><span class="kw-name">what is vffs</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">200/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">what is flow wrapping</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">150/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">how does a vffs machine work</span><span class="kw-meta"><span class="kw-kd easy">KD2</span><span class="kw-vol">100/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">how does a flow wrapper work</span><span class="kw-meta"><span class="kw-kd easy">KD1</span><span class="kw-vol">80/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">flow wrapper vs vffs</span><span class="kw-meta"><span class="kw-kd easy">KD0</span><span class="kw-vol">50/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">what is a case packer</span><span class="kw-meta"><span class="kw-kd easy">KD1</span><span class="kw-vol">100/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">packaging machine types</span><span class="kw-meta"><span class="kw-kd easy">KD5</span><span class="kw-vol">200/mo</span></span></div>
+              <div class="kw-tag"><span class="kw-name">how to choose packaging machine</span><span class="kw-meta"><span class="kw-kd easy">KD3</span><span class="kw-vol">120/mo</span></span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 11 · Layer 5+6</div><div>83 Keywords</div></div>
+</section>
+
+<!-- ===== SLIDE 12 · Act III Chapter: Competitive Landscape (hero dark) ===== -->
+<section class="slide hero dark">
+  <div class="chrome"><div>第三幕 · 竞争格局</div><div>12 / 35</div></div>
+  <div class="frame" style="display:grid; gap:6vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>Act III</div>
+    <h1 class="h-hero" style="font-size:8.5vw" data-anim>竞争格局</h1>
+    <p class="lead" style="max-width:55vw" data-anim>
+      4 大竞品深度对标 · 找到 Soontrue 的差异化突破点
+    </p>
+  </div>
+  <div class="foot"><div>第三幕 · 竞争格局</div><div>— · —</div></div>
+</section>
+
+<!-- ===== SLIDE 13 · Competitor Matrix (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>竞品矩阵 · Competitor Matrix</div><div>13 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Competitor Matrix · 竞品对标</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>4 大竞品深度对标</h2>
+    <p style="font-family:var(--sans-zh);font-size:max(12px,.85vw);opacity:.6;margin-bottom:1vh" data-anim>点击行查看详情</p>
+    <div class="comp-table">
+      <div class="comp-header">
+        <span>Company</span><span>DR</span><span>Traffic</span><span>Keywords</span><span>Domains</span>
+      </div>
+      <div class="comp-row" onclick="toggleComp(0)">
+        <span class="comp-name">Soontrue (自身)</span>
+        <span class="comp-dr">7</span><span class="comp-val">64</span><span class="comp-val">50</span>
+        <span class="comp-rank">Current Baseline</span>
+      </div>
+      <div class="comp-detail">
+        <div class="comp-detail-item"><span class="comp-detail-label">Profile</span><span class="comp-detail-val">30 years industry experience. Complete product line. Self-production capability. International exhibition participation. OEM/ODM capacity.</span></div>
+        <div class="comp-detail-item"><span class="comp-detail-label">Key Gap</span><span class="comp-detail-val">Minimal content, no SEM, DR 7, 64 monthly traffic only</span></div>
+      </div>
+      <div class="comp-row" onclick="toggleComp(1)">
+        <span class="comp-name">Paxiom</span>
+        <span class="comp-dr">37</span><span class="comp-val">6,464</span><span class="comp-val">3,265</span>
+        <span class="comp-rank">Content Leader</span>
+      </div>
+      <div class="comp-detail">
+        <div class="comp-detail-item"><span class="comp-detail-label">Profile</span><span class="comp-detail-val">Content leader with 200+ blog articles. Strong product pages with videos and specs. Largest keyword coverage in flow wrap + VFFS categories.</span></div>
+        <div class="comp-detail-item"><span class="comp-detail-label">Key Strength</span><span class="comp-detail-val">200+ blogs, detailed product pages, video content, strong internal linking</span></div>
+      </div>
+      <div class="comp-row" onclick="toggleComp(2)">
+        <span class="comp-name">Viking Masek</span>
+        <span class="comp-dr">48</span><span class="comp-val">2,081</span><span class="comp-val">1,424</span>
+        <span class="comp-rank">Brand Authority</span>
+      </div>
+      <div class="comp-detail">
+        <div class="comp-detail-item"><span class="comp-detail-label">Profile</span><span class="comp-detail-val">Highest DR but not highest traffic — DR alone is not everything. Strong brand recognition, moderate content depth.</span></div>
+        <div class="comp-detail-item"><span class="comp-detail-label">Key Strength</span><span class="comp-detail-val">High DR, established brand, good product page SEO</span></div>
+      </div>
+      <div class="comp-row" onclick="toggleComp(3)">
+        <span class="comp-name">ULMA</span>
+        <span class="comp-dr">50</span><span class="comp-val">4,309</span><span class="comp-val">2,305</span>
+        <span class="comp-rank">Multi-lang Leader</span>
+      </div>
+      <div class="comp-detail">
+        <div class="comp-detail-item"><span class="comp-detail-label">Profile</span><span class="comp-detail-val">8 languages drive diversified traffic. Each language has unique content (not just translations). Industry authority in case packing.</span></div>
+        <div class="comp-detail-item"><span class="comp-detail-label">Key Strength</span><span class="comp-detail-val">8-language SEO, unique content per language, strong in case packing and HFFS</span></div>
+      </div>
+      <div class="comp-row" onclick="toggleComp(4)">
+        <span class="comp-name">Yundu (中国同行)</span>
+        <span class="comp-dr">12</span><span class="comp-val">1,016</span><span class="comp-val">617</span>
+        <span class="comp-rank">Most Comparable</span>
+      </div>
+      <div class="comp-detail">
+        <div class="comp-detail-item"><span class="comp-detail-label">Profile</span><span class="comp-detail-val">Chinese competitor with 5-language content matrix. 80+ articles covering long-tail keywords. DR 12 but 16x Soontrue traffic.</span></div>
+        <div class="comp-detail-item"><span class="comp-detail-label">Key Strength</span><span class="comp-detail-val">Multi-language SEO, 80+ articles, 5 languages, strong long-tail coverage</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 13 · Competitor Matrix</div><div>Click rows for detail</div></div>
+</section>
+
+<!-- ===== SLIDE 14 · Content Gap Analysis (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>内容差距 · Content Gap</div><div>14 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Gap Analysis · 差距分析</div>
+    <h2 class="h-xl" style="margin-bottom:2vh" data-anim>Soontrue vs 竞品：内容差距</h2>
+    <div style="margin-top:1vh">
+      <div class="rowline" data-anim>
+        <div class="k">Premade Pouch</div>
+        <div class="v">Soontrue 0 pages vs competitors 15+ pages</div>
+        <div class="m">BEST OPPORTUNITY</div>
+      </div>
+      <div class="rowline" data-anim>
+        <div class="k">Flow Wrap Technical Specs</div>
+        <div class="v">Soontrue basic vs Paxiom detailed with data sheets</div>
+        <div class="m">NEED DETAIL</div>
+      </div>
+      <div class="rowline" data-anim>
+        <div class="k">VFFS Application Guides</div>
+        <div class="v">Soontrue none vs Viking 8+ application guides</div>
+        <div class="m">PRIORITY</div>
+      </div>
+      <div class="rowline" data-anim>
+        <div class="k">Industry Case Studies</div>
+        <div class="v">Soontrue 0 vs Paxiom 30+ detailed case studies</div>
+        <div class="m">BUILD</div>
+      </div>
+      <div class="rowline" data-anim>
+        <div class="k">Video Content</div>
+        <div class="v">Soontrue minimal vs all competitors moderate to rich</div>
+        <div class="m">START</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 14 · Content Gap Analysis</div><div>5 Key Gaps Identified</div></div>
+</section>
+
+<!-- ===== SLIDE 15 · Act IV Chapter: Difficulty Assessment (hero light) ===== -->
+<section class="slide hero light">
+  <div class="chrome"><div>第四幕 · 难度评估</div><div>15 / 35</div></div>
+  <div class="frame" style="display:grid; gap:6vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>Act IV</div>
+    <h1 class="h-hero" style="font-size:8.5vw" data-anim>难度评估</h1>
+    <p class="lead" style="max-width:55vw" data-anim>
+      SEO 难度 x 关键词难度 x SEM 机会
+    </p>
+  </div>
+  <div class="foot"><div>第四幕 · 难度评估</div><div>— · —</div></div>
+</section>
+
+<!-- ===== SLIDE 16 · SEO Difficulty Dashboard (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>SEO 难度 · Difficulty</div><div>16 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>SEO Difficulty · 难度评估</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>SEO 难度评分：<em>2.1 / 10</em></h2>
+    <div class="diff-grid">
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>Tech SEO</span><span>2/10</span></div>
+        <div class="diff-score">2<span class="diff-total">/10</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled"></div><div class="seg filled"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+        <div style="font-family:var(--sans-zh);font-size:max(11px,.7vw);opacity:.65">No Schema, CWV not met, incomplete Sitemap</div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>Content</span><span>2/10</span></div>
+        <div class="diff-score">2<span class="diff-total">/10</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled"></div><div class="seg filled"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+        <div style="font-family:var(--sans-zh);font-size:max(11px,.7vw);opacity:.65">~15 blogs, no case studies, thin product pages</div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>Keywords</span><span>1/10</span></div>
+        <div class="diff-score">1<span class="diff-total">/10</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+        <div style="font-family:var(--sans-zh);font-size:max(11px,.7vw);opacity:.65">50 keywords, almost no page 1-3 rankings</div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>Links</span><span>2/10</span></div>
+        <div class="diff-score">2<span class="diff-total">/10</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled"></div><div class="seg filled"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+        <div style="font-family:var(--sans-zh);font-size:max(11px,.7vw);opacity:.65">DR 7, low-quality B2B directory links only</div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>UX</span><span>4/10</span></div>
+        <div class="diff-score">4<span class="diff-total">/10</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled"></div><div class="seg filled"></div><div class="seg filled"></div><div class="seg filled"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+        <div style="font-family:var(--sans-zh);font-size:max(11px,.7vw);opacity:.65">Basic CTA exists, outdated design, no Live Chat</div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>Multi-lang</span><span>3/10</span></div>
+        <div class="diff-score">3<span class="diff-total">/10</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled"></div><div class="seg filled"></div><div class="seg filled"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+        <div style="font-family:var(--sans-zh);font-size:max(11px,.7vw);opacity:.65">EN + ES only, missing 5+ high-demand languages</div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>SEM</span><span>1/10</span></div>
+        <div class="diff-score">1<span class="diff-total">/10</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+        <div style="font-family:var(--sans-zh);font-size:max(11px,.7vw);opacity:.65">No Google Ads, zero paid search presence</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 16 · SEO Difficulty</div><div>7 Dimensions</div></div>
+</section>
+
+<!-- ===== SLIDE 17 · Keyword Difficulty by Layer (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>关键词难度 · KD by Layer</div><div>17 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>KD by Layer · 各层关键词难度</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>按层分析关键词难度</h2>
+    <div class="diff-grid">
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>L1 Core Commercial</span><span>HARD</span></div>
+        <div class="diff-score">38<span class="diff-total">/100</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled" style="background:#ef4444"></div><div class="seg filled" style="background:#ef4444"></div><div class="seg filled" style="background:#ef4444"></div><div class="seg filled" style="background:#ef4444"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>L2 Product Terms</span><span>EASY BEST</span></div>
+        <div class="diff-score">6<span class="diff-total">/100</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled" style="background:#22c55e"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>L3 End-of-Line</span><span>EASY</span></div>
+        <div class="diff-score">11<span class="diff-total">/100</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled" style="background:#22c55e"></div><div class="seg filled" style="background:#22c55e"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>L4 Industry</span><span>MEDIUM</span></div>
+        <div class="diff-score">18<span class="diff-total">/100</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled" style="background:#84cc16"></div><div class="seg filled" style="background:#a3e635"></div><div class="seg filled" style="background:#facc15"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>L5 Geo/Price</span><span>EASY</span></div>
+        <div class="diff-score">12<span class="diff-total">/100</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled" style="background:#22c55e"></div><div class="seg filled" style="background:#84cc16"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+      </div>
+      <div class="diff-card" data-anim>
+        <div class="diff-label"><span>L6 Question/Info</span><span>VERY EASY</span></div>
+        <div class="diff-score">3<span class="diff-total">/100</span></div>
+        <div class="difficulty-bar seg-10"><div class="seg filled" style="background:#22c55e"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div><div class="seg empty"></div></div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:1.2vh;padding:1.2vh 1.6vw" data-anim>
+      87 P0 keywords at avg KD less than 15 -- can rank within 3-6 months
+    </div>
+  </div>
+  <div class="foot"><div>Page 17 · Keyword Difficulty</div><div>6 Layers Analyzed</div></div>
+</section>
+
+<!-- ===== SLIDE 18 · SEM Opportunity & Strategy (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>SEM 机会 · SEM Opportunity</div><div>18 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>SEM Strategy · 付费搜索策略</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>SEM 机会与策略</h2>
+    <div class="split" style="gap:2.4vw">
+      <div style="display:flex;flex-direction:column;gap:1.6vh">
+        <div class="stat-card" data-anim>
+          <div class="stat-label">Current SEM Score</div>
+          <div class="stat-nb">1 <span class="stat-unit">/10</span></div>
+          <div class="stat-note">No Google Ads, zero paid search presence</div>
+        </div>
+        <div class="stat-card" data-anim>
+          <div class="stat-label">Projected SEM Score (6 months)</div>
+          <div class="stat-nb">6 <span class="stat-unit">/10</span></div>
+          <div class="stat-note">3 campaign structure + $19,500/year budget</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.2vh">
+        <div class="h-md" data-anim>High-value SEM Keywords</div>
+        <div class="kw-tag" data-anim><span class="kw-name">packaging machine manufacturer</span><span class="kw-meta"><span class="kw-vol">$3.50 CPC</span><span class="kw-vol">500/mo</span></span></div>
+        <div class="kw-tag" data-anim><span class="kw-name">packaging machine</span><span class="kw-meta"><span class="kw-vol">$4.00 CPC</span><span class="kw-vol">1,200/mo</span></span></div>
+        <div class="kw-tag" data-anim><span class="kw-name">food packaging machine</span><span class="kw-meta"><span class="kw-vol">$4.50 CPC</span><span class="kw-vol">350/mo</span></span></div>
+        <div class="kw-tag" data-anim><span class="kw-name">flow wrapper</span><span class="kw-meta"><span class="kw-vol">$3.00 CPC</span><span class="kw-vol">350/mo</span></span></div>
+        <div class="kw-tag" data-anim><span class="kw-name">vffs machine</span><span class="kw-meta"><span class="kw-vol">$3.50 CPC</span><span class="kw-vol">350/mo</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 18 · SEM Opportunity</div><div>$19,500/year Budget</div></div>
+</section>
+
+<!-- ===== SLIDE 19 · Act V Chapter: KPI & Milestones (hero dark) ===== -->
+<section class="slide hero dark">
+  <div class="chrome"><div>第五幕 · KPI 与里程碑</div><div>19 / 35</div></div>
+  <div class="frame" style="display:grid; gap:6vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>Act V</div>
+    <h1 class="h-hero" style="font-size:8.5vw" data-anim>KPI 与里程碑</h1>
+    <p class="lead" style="max-width:55vw" data-anim>
+      12 个月可量化增长指标 · 从 DR 7 到 DR 18+
+    </p>
+  </div>
+  <div class="foot"><div>第五幕 · KPI 与里程碑</div><div>— · —</div></div>
+</section>
+
+<!-- ===== SLIDE 20 · 12-Month KPI Dashboard (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>KPI · 12 个月里程碑</div><div>20 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>KPI Dashboard · 12 个月增长</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>逐季里程碑</h2>
+    <div class="roadmap-wrap" style="margin-top:1vh">
+      <div class="roadmap-data">
+        <div class="rd-title" data-anim>Quarterly KPIs</div>
+        <div class="rd-grid">
+          <div class="rd-item" data-anim><div class="rd-nb">7</div><div class="rd-label">Current DR</div></div>
+          <div class="rd-item" data-anim><div class="rd-nb">18+</div><div class="rd-label">Target DR</div></div>
+          <div class="rd-item" data-anim><div class="rd-nb">64</div><div class="rd-label">Current Traffic</div></div>
+          <div class="rd-item" data-anim><div class="rd-nb">2,500</div><div class="rd-label">Target Traffic</div></div>
+        </div>
+      </div>
+      <div class="roadmap-steps">
+        <div class="rs-line"></div>
+        <div class="rs-step" data-anim>
+          <div class="rs-dot" style="--clr:#2d8a4e"></div>
+          <div class="rs-card">
+            <div class="rs-time">Q1 (Month 1-3)</div>
+            <div class="rs-title">基础建设期</div>
+            <ul class="rs-items"><li>DR: 7 to 10</li><li>Traffic: 64 to 400</li><li>Keywords: 50 to 200</li><li>Domains: 371 to 450</li></ul>
+          </div>
+        </div>
+        <div class="rs-step" data-anim>
+          <div class="rs-dot" style="--clr:#3b82f6"></div>
+          <div class="rs-card">
+            <div class="rs-time">Q2 (Month 4-6)</div>
+            <div class="rs-title">内容扩张期</div>
+            <ul class="rs-items"><li>DR: 10 to 14</li><li>Traffic: 400 to 900</li><li>Keywords: 200 to 450</li><li>Domains: 450 to 550</li></ul>
+          </div>
+        </div>
+        <div class="rs-step" data-anim>
+          <div class="rs-dot" style="--clr:#f59e0b"></div>
+          <div class="rs-card">
+            <div class="rs-time">Q3 (Month 7-9)</div>
+            <div class="rs-title">权威建设期</div>
+            <ul class="rs-items"><li>DR: 14 to 16</li><li>Traffic: 900 to 1,500</li><li>Keywords: 450 to 700</li><li>Domains: 550 to 650</li></ul>
+          </div>
+        </div>
+        <div class="rs-step" data-anim>
+          <div class="rs-dot" style="--clr:#8b5cf6"></div>
+          <div class="rs-card">
+            <div class="rs-time">Q4 (Month 10-12)</div>
+            <div class="rs-title">规模化增长</div>
+            <ul class="rs-items"><li>DR: 16 to 18+</li><li>Traffic: 1,500 to 2,500</li><li>Keywords: 700 to 1,000+</li><li>Domains: 650 to 800+</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 20 · KPI Dashboard</div><div>12-Month Milestones</div></div>
+</section>
+
+<!-- ===== SLIDE 21 · Traffic Growth Trajectory (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>流量增长曲线 · Traffic Growth</div><div>21 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Growth Trajectory · 增长曲线</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>64 -> 2,500 月流量 · 12 个月</h2>
+    <div class="grid-4" style="margin-top:3vh">
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Months 1-3 · Foundation</div>
+        <div class="stat-nb">400 <span class="stat-unit">/mo</span></div>
+        <div class="stat-note">6x increase — Content start + Tech SEO</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Months 4-6 · Content</div>
+        <div class="stat-nb">900 <span class="stat-unit">/mo</span></div>
+        <div class="stat-note">14x — Content accumulation + rankings</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Months 7-9 · Authority</div>
+        <div class="stat-nb">1,500 <span class="stat-unit">/mo</span></div>
+        <div class="stat-note">23x — Link building + authority</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Months 10-12 · Scale</div>
+        <div class="stat-nb">2,500 <span class="stat-unit">/mo</span></div>
+        <div class="stat-note">39x — Full funnel + brand</div>
+      </div>
+    </div>
+    <div class="meta-row" style="margin-top:3vh" data-anim>
+      <span>Baseline: 64 monthly traffic (current)</span>
+      <span>·</span>
+      <span>Target: 2,500 monthly traffic (12 months)</span>
+    </div>
+  </div>
+  <div class="foot"><div>Page 21 · Traffic Growth</div><div>39x Increase in 12 Months</div></div>
+</section>
+
+<!-- ===== SLIDE 22 · Act VI Chapter: Execution Roadmap (hero light) ===== -->
+<section class="slide hero light">
+  <div class="chrome"><div>第六幕 · 执行路线图</div><div>22 / 35</div></div>
+  <div class="frame" style="display:grid; gap:6vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>Act VI</div>
+    <h1 class="h-hero" style="font-size:8.5vw" data-anim>执行路线图</h1>
+    <p class="lead" style="max-width:55vw" data-anim>
+      4 阶段 x 24 周 · 每周具体执行任务
+    </p>
+  </div>
+  <div class="foot"><div>第六幕 · 执行路线图</div><div>— · —</div></div>
+</section>
+
+<!-- ===== SLIDE 23 · 4-Stage Execution Plan (dark, pipeline) ===== -->
+<section class="slide dark" data-animate="pipeline">
+  <div class="chrome"><div>执行计划 · Execution Plan</div><div>23 / 35</div></div>
+  <div class="frame">
+    <div class="kicker">Execution · 四阶段执行</div>
+    <h2 class="h-xl">4 阶段 x 24 周执行计划</h2>
+    <div class="pipeline-section">
+      <div class="pipeline-label" data-anim>Stage Timeline</div>
+      <div class="pipeline" data-cols="4">
+        <div class="step" data-anim="step">
+          <div class="step-nb">Weeks 1-4</div>
+          <div class="step-title"><i data-lucide="code" style="width:1.2em;height:1.2em"></i> Tech SEO</div>
+          <div class="step-desc">Schema deployment · CWV optimization · Sitemap · hreflang</div>
+        </div>
+        <div class="step" data-anim="step">
+          <div class="step-nb">Weeks 5-12</div>
+          <div class="step-title"><i data-lucide="edit" style="width:1.2em;height:1.2em"></i> Content Engine</div>
+          <div class="step-desc">8 blogs/mo · 2-3 product pages · 1 solution · 1 case study · 1 video</div>
+        </div>
+        <div class="step" data-anim="step">
+          <div class="step-nb">Weeks 13-20</div>
+          <div class="step-title"><i data-lucide="link" style="width:1.2em;height:1.2em"></i> Link Building</div>
+          <div class="step-desc">HARO · Guest posts · B2B profiles · Community</div>
+        </div>
+        <div class="step" data-anim="step">
+          <div class="step-nb">Weeks 21-24</div>
+          <div class="step-title"><i data-lucide="globe" style="width:1.2em;height:1.2em"></i> Scale</div>
+          <div class="step-desc">Multi-language · SEM optimization · Video · Advanced formats</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 23 · Execution Plan</div><div>4 Stages x 24 Weeks</div></div>
+</section>
+
+<!-- ===== SLIDE 24 · Product-to-Keyword Mapping (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>产品-关键词映射 · Product Mapping</div><div>24 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Product-Keyword Mapping · 产品关键词映射</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>产品线 x 关键词映射</h2>
+    <div style="margin-top:1vh">
+      <div class="rowline" data-anim><div class="k">Flow Wrap (SZ Series)</div><div class="v">L2-A Flow Wrap (30 kw) · Priority P0-10</div><div class="m">Core Product</div></div>
+      <div class="rowline" data-anim><div class="k">VFFS Machine</div><div class="v">L2-B VFFS (28 kw) · Priority P0-10</div><div class="m">Core Product</div></div>
+      <div class="rowline" data-anim><div class="k">Premade Pouch</div><div class="v">L2-C Premade Pouch (15 kw) · Priority P0-5</div><div class="m">BEST OPP</div></div>
+      <div class="rowline" data-anim><div class="k">Box Erector / Case Packer</div><div class="v">L3 End-of-Line (32 kw) · Priority P0-10</div><div class="m">High Volume</div></div>
+      <div class="rowline" data-anim><div class="k">Cartoning Machine</div><div class="v">L3 Cartoning (8 kw) · Priority P0-3</div><div class="m">Extension</div></div>
+      <div class="rowline" data-anim><div class="k">Palletizing Robot</div><div class="v">L3 Palletizing (6 kw) · Priority P0-2</div><div class="m">Extension</div></div>
+      <div class="rowline" data-anim><div class="k">Other Products</div><div class="v">L4 Industry Application (65 kw) · Priority P0-18</div><div class="m">Broad Reach</div></div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 24 · Product Mapping</div><div>6 Product Lines x 6 Keyword Layers</div></div>
+</section>
+
+<!-- ===== SLIDE 25 · Content Strategy Calendar (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>内容日历 · Content Calendar</div><div>25 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Content Calendar · 3 个月内容计划</div>
+    <h2 class="h-xl" style="margin-bottom:0.5vh" data-anim>3 个月内容日历</h2>
+    <div data-tabs="calendar" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="tab-bar" style="margin-bottom:1vh">
+        <button class="tab-btn active" onclick="switchTab('calendar',0)">Month 1 · Foundations</button>
+        <button class="tab-btn" onclick="switchTab('calendar',1)">Month 2 · Expansion</button>
+        <button class="tab-btn" onclick="switchTab('calendar',2)">Month 3 · Authority</button>
+      </div>
+      <div class="tab-panel active" style="overflow-y:auto">
+        <div class="rowline" data-anim><div class="k">VFFS Complete Guide</div><div class="v">What is VFFS Machine: Complete Guide</div><div class="m">vffs, vffs machine</div></div>
+        <div class="rowline" data-anim><div class="k">Flow Wrap Guide</div><div class="v">Horizontal Flow Wrapping Machine Guide</div><div class="m">flow wrapper</div></div>
+        <div class="rowline" data-anim><div class="k">Premade Pouch Guide</div><div class="v">Premade Pouch Packing Machine Guide</div><div class="m">premade pouch</div></div>
+        <div class="rowline" data-anim><div class="k">Case Packer Comparison</div><div class="v">Case Packer vs Cartoning Machine</div><div class="m">case packer</div></div>
+        <div class="rowline" data-anim><div class="k">Machine Types Overview</div><div class="v">Packaging Machine Types: Complete Overview</div><div class="m">packaging machine</div></div>
+        <div class="rowline" data-anim><div class="k">Buying Guide</div><div class="v">How to Choose a Packaging Machine</div><div class="m">packaging machine for small business</div></div>
+        <div class="rowline" data-anim><div class="k">Tertiary Packaging</div><div class="v">Tertiary Packaging Solutions Guide</div><div class="m">tertiary packaging</div></div>
+        <div class="rowline" data-anim><div class="k">B2B Buying Guide</div><div class="v">B2B Packaging Machine Buying Guide</div><div class="m">packaging machine manufacturer</div></div>
+      </div>
+      <div class="tab-panel" style="overflow-y:auto">
+        <div class="rowline" data-anim><div class="k">Case Packer Deep Dive</div><div class="v">Case Packer vs Cartoning: Complete Comparison</div><div class="m">case packer, cartoning machine</div></div>
+        <div class="rowline" data-anim><div class="k">HFFS Technology</div><div class="v">HFFS Machine: Technology, Types & Applications</div><div class="m">hffs, hffs machine</div></div>
+        <div class="rowline" data-anim><div class="k">Biscuit Packaging</div><div class="v">Biscuit Packaging Machine: Complete Guide</div><div class="m">biscuit packaging machine</div></div>
+        <div class="rowline" data-anim><div class="k">Palletizing Solutions</div><div class="v">Robotic Palletizing: Guide for Food Industry</div><div class="m">palletizing machine</div></div>
+        <div class="rowline" data-anim><div class="k">Pillow Pack vs Flow</div><div class="v">Pillow Pack vs Flow Pack: Key Differences</div><div class="m">pillow pack, flow pack</div></div>
+        <div class="rowline" data-anim><div class="k">Automation ROI</div><div class="v">Packaging Automation ROI Calculator</div><div class="m">packaging automation</div></div>
+        <div class="rowline" data-anim><div class="k">Multi-lane Systems</div><div class="v">Multi-lane Packaging for High Volume Production</div><div class="m">multi-lane flow wrapper</div></div>
+        <div class="rowline" data-anim><div class="k">Snack Food Packaging</div><div class="v">Snack Food Packaging Machine Solutions</div><div class="m">snack food packaging machine</div></div>
+      </div>
+      <div class="tab-panel" style="overflow-y:auto">
+        <div class="rowline" data-anim><div class="k">Industry White Paper</div><div class="v">Packaging Industry Trends 2026-2027 White Paper</div><div class="m">packaging industry, trends</div></div>
+        <div class="rowline" data-anim><div class="k">China Sourcing Guide</div><div class="v">China Packaging Machine Sourcing Guide</div><div class="m">packaging machine China</div></div>
+        <div class="rowline" data-anim><div class="k">Frozen Food Focus</div><div class="v">Frozen Food Packaging Machine Guide</div><div class="m">frozen food packaging machine</div></div>
+        <div class="rowline" data-anim><div class="k">Case Study Collection</div><div class="v">Packaging Case Studies: 10 Customer Success Stories</div><div class="m">packaging solutions</div></div>
+        <div class="rowline" data-anim><div class="k">Multi-language SEO</div><div class="v">Multi-language SEO for B2B Manufacturers</div><div class="m">multilingual seo</div></div>
+        <div class="rowline" data-anim><div class="k">VS Comparison Series</div><div class="v">VFFS vs HFFS: Which Machine Is Right?</div><div class="m">vffs vs hffs</div></div>
+        <div class="rowline" data-anim><div class="k">Sustainability</div><div class="v">Sustainable Packaging Solutions: A Manufacturer's Guide</div><div class="m">sustainable packaging</div></div>
+        <div class="rowline" data-anim><div class="k">B2B E-commerce</div><div class="v">B2B E-commerce for Packaging Machine Manufacturers</div><div class="m">packaging machine supplier</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 25 · Content Calendar</div><div>8 Articles / Month</div></div>
+</section>
+
+<!-- ===== SLIDE 26 · Act VII Chapter: SEM Strategy (hero dark) ===== -->
+<section class="slide hero dark">
+  <div class="chrome"><div>第七幕 · SEM 广告策略</div><div>26 / 35</div></div>
+  <div class="frame" style="display:grid; gap:6vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>Act VII</div>
+    <h1 class="h-hero" style="font-size:8.5vw" data-anim>SEM 广告策略</h1>
+    <p class="lead" style="max-width:55vw" data-anim>
+      3 个广告系列 x $19,500/年 · 精准捕获高购买意图流量
+    </p>
+  </div>
+  <div class="foot"><div>第七幕 · SEM 广告策略</div><div>— · —</div></div>
+</section>
+
+<!-- ===== SLIDE 27 · SEM Campaign Structure (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>SEM 广告系列 · Campaigns</div><div>27 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>SEM Campaigns · 三广告系列模型</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>$19,500/年 · 三广告系列</h2>
+    <div class="grid-3" style="margin-top:2vh">
+      <div class="stat-card" data-anim>
+        <div class="stat-label"><i data-lucide="search" style="width:1.2em;height:1.2em"></i> Campaign 1: Brand + Core</div>
+        <div class="stat-nb">$5,000 <span class="stat-unit">/年</span></div>
+        <div class="stat-note">Keywords: soontrue, packaging machine manufacturer, supplier<br>Match: Exact + Phrase</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label"><i data-lucide="shopping-cart" style="width:1.2em;height:1.2em"></i> Campaign 2: Product Category</div>
+        <div class="stat-nb">$8,000 <span class="stat-unit">/年</span></div>
+        <div class="stat-note">Keywords: flow wrapper, vffs machine, premade pouch, case packer<br>Match: Exact + Phrase + Modified Broad</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label"><i data-lucide="trending-up" style="width:1.2em;height:1.2em"></i> Campaign 3: Long-tail</div>
+        <div class="stat-nb">$6,500 <span class="stat-unit">/年</span></div>
+        <div class="stat-note">Keywords: packaging machine for sale, price, China, vffs for sale<br>Match: Phrase + Modified Broad</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 27 · SEM Campaigns</div><div>3 Campaigns / $19,500/year</div></div>
+</section>
+
+<!-- ===== SLIDE 28 · Ad Groups & Negative Keywords (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>广告组 · Ad Groups</div><div>28 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Ad Groups · 广告组 + 否定词</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>否定关键词策略</h2>
+    <div style="margin-top:1vh">
+      <div class="rowline" data-anim><div class="k">used packaging machine</div><div class="v">二手设备搜索，非新机采购</div><div class="m">Exclude</div></div>
+      <div class="rowline" data-anim><div class="k">packaging machine rental</div><div class="v">租赁搜索，非购买意图</div><div class="m">Exclude</div></div>
+      <div class="rowline" data-anim><div class="k">packaging machine repair</div><div class="v">售后维修，非新机采购</div><div class="m">Exclude</div></div>
+      <div class="rowline" data-anim><div class="k">packaging machine jobs</div><div class="v">就业搜索，不相关</div><div class="m">Exclude</div></div>
+      <div class="rowline" data-anim><div class="k">how to build packaging machine</div><div class="v">DIY/爱好者，非B2B买家</div><div class="m">Exclude</div></div>
+      <div class="rowline" data-anim><div class="k">packaging machine for home</div><div class="v">家用，非商业用途</div><div class="m">Exclude</div></div>
+    </div>
+    <div class="callout" style="margin-top:2vh;padding:1.2vh 1.6vw" data-anim>
+      Projected monthly results: 300-500 clicks · 15K-25K impressions · $2.50-$4.00 avg CPC · 8-15 conversions
+    </div>
+  </div>
+  <div class="foot"><div>Page 28 · Negative Keywords</div><div>6 Exclusion Categories</div></div>
+</section>
+
+<!-- ===== SLIDE 29 · Act VIII Chapter: Budget & ROI (hero light) ===== -->
+<section class="slide hero light">
+  <div class="chrome"><div>第八幕 · 预算与 ROI</div><div>29 / 35</div></div>
+  <div class="frame" style="display:grid; gap:6vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>Act VIII</div>
+    <h1 class="h-hero" style="font-size:8.5vw" data-anim>预算与 ROI</h1>
+    <p class="lead" style="max-width:55vw" data-anim>
+      $59,236 年投入 · Q4 ROI 预计 3.3x-4.0x
+    </p>
+  </div>
+  <div class="foot"><div>第八幕 · 预算与 ROI</div><div>— · —</div></div>
+</section>
+
+<!-- ===== SLIDE 30 · Budget Allocation (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>预算 · Budget</div><div>30 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Budget · 年度预算</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>$59,236 · 年度投入</h2>
+    <div style="margin-top:1vh">
+      <div class="rowline" data-anim><div class="k"><i data-lucide="edit" style="width:1em;height:1em"></i> Content Creation</div><div class="v">8 blogs/mo + 2-3 product pages + solutions + cases + video</div><div class="m">$29,400</div></div>
+      <div class="rowline" data-anim><div class="k"><i data-lucide="search" style="width:1em;height:1em"></i> SEM Ads</div><div class="v">Google Ads $1,625/mo x 12 months</div><div class="m">$19,500</div></div>
+      <div class="rowline" data-anim><div class="k"><i data-lucide="code" style="width:1em;height:1em"></i> Tech SEO</div><div class="v">Schema + Core Web Vitals + Site Architecture</div><div class="m">$1,900</div></div>
+      <div class="rowline" data-anim><div class="k"><i data-lucide="link" style="width:1em;height:1em"></i> Link Building</div><div class="v">HARO + Guest Post + B2B Platforms + Community</div><div class="m">$3,288</div></div>
+      <div class="rowline" data-anim><div class="k"><i data-lucide="globe" style="width:1em;height:1em"></i> Multi-language</div><div class="v">ES/FR/ID/RU/AR 5-language translation & deployment</div><div class="m">$3,600</div></div>
+      <div class="rowline" data-anim><div class="k"><i data-lucide="tool" style="width:1em;height:1em"></i> Tools Subscription</div><div class="v">Ahrefs + SEMrush + Other SEO Tools</div><div class="m">$1,548</div></div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 30 · Budget Allocation</div><div>$59,236/year Total</div></div>
+</section>
+
+<!-- ===== SLIDE 31 · ROI Projection (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>ROI · 投资回报</div><div>31 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>ROI Projection · ROI 预测</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>从 0.9x 到 4.0x 的季度爬坡</h2>
+    <div class="grid-4" style="margin-top:4vh">
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Q1 · 投入期</div>
+        <div class="stat-nb" style="font-size:5.5vw">0.9-1.3x</div>
+        <div class="stat-note">基础建设 + 内容启动，流量开始爬升</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Q2 · 爬坡期</div>
+        <div class="stat-nb" style="font-size:5.5vw">1.5-2.0x</div>
+        <div class="stat-note">内容积累 + 排名提升，询盘增加</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Q3 · 加速期</div>
+        <div class="stat-nb" style="font-size:5.5vw">2.2-3.0x</div>
+        <div class="stat-note">外链见效 + 权威提升，流量倍增</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Q4 · 收获期</div>
+        <div class="stat-nb" style="font-size:5.5vw">3.3-4.0x</div>
+        <div class="stat-note">全漏斗覆盖 + 品牌词增长，转化率提升</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 31 · ROI Projection</div><div>Conservative Estimate</div></div>
+</section>
+
+<!-- ===== SLIDE 32 · Multi-language Strategy (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>多语言 · Multi-language</div><div>32 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Multi-language SEO · 多语言策略</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>5 种语言 x 本地化内容</h2>
+    <div class="grid-3-3" style="margin-top:3vh">
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Espanol · 西班牙语</div>
+        <div class="stat-nb" style="font-size:5.5vw">+35%</div>
+        <div class="stat-note">覆盖拉美及西班牙市场，包装机械需求增长快速</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Francais · 法语</div>
+        <div class="stat-nb" style="font-size:5.5vw">+20%</div>
+        <div class="stat-note">法国 + 北非法语区食品包装大国</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Bahasa Indonesia</div>
+        <div class="stat-nb" style="font-size:5.5vw">+15%</div>
+        <div class="stat-note">东南亚最大包装机械进口市场之一</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Russkiy · 俄语</div>
+        <div class="stat-nb" style="font-size:5.5vw">+15%</div>
+        <div class="stat-note">独联体 + 中亚，食品加工设备高需求</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">Al-Arabia · 阿拉伯语</div>
+        <div class="stat-nb" style="font-size:5.5vw">+15%</div>
+        <div class="stat-note">中东 + 北非食品包装市场蓝海</div>
+      </div>
+      <div class="stat-card" data-anim>
+        <div class="stat-label">English · 英语基准</div>
+        <div class="stat-nb" style="font-size:5.5vw">+100%</div>
+        <div class="stat-note">主力战场，所有策略优先在英语验证</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 32 · Multi-language</div><div>5 Languages + EN</div></div>
+</section>
+
+<!-- ===== SLIDE 33 · Risk Matrix (light) ===== -->
+<section class="slide light">
+  <div class="chrome"><div>风险 · Risk Matrix</div><div>33 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Risk · 风险矩阵</div>
+    <h2 class="h-xl" style="margin-bottom:1vh" data-anim>7 大风险 · 预判与缓解</h2>
+    <div style="margin-top:1vh">
+      <div class="rowline" data-anim><div class="k">Content output instability</div><div class="v">Content calendar + outsourcing backup + AI drafts</div><div class="m">Medium</div></div>
+      <div class="rowline" data-anim><div class="k">Ranking cycle too long</div><div class="v">Google Ads fills gap, brand + long-tail dual coverage</div><div class="m">High</div></div>
+      <div class="rowline" data-anim><div class="k">Competitor counterattack</div><div class="v">3-6 month window, build authority + content moat fast</div><div class="m">Medium</div></div>
+      <div class="rowline" data-anim><div class="k">Google algorithm update</div><div class="v">EEAT strategy, avoid black hat, diversify traffic sources</div><div class="m">Low</div></div>
+      <div class="rowline" data-anim><div class="k">Budget insufficient</div><div class="v">Phase spending, prioritize highest ROI activities first</div><div class="m">Medium</div></div>
+      <div class="rowline" data-anim><div class="k">Team bandwidth</div><div class="v">Outsource non-core, focus internal on strategy + quality</div><div class="m">Medium</div></div>
+      <div class="rowline" data-anim><div class="k">Technical issues</div><div class="v">Regular audits, monitoring, staged deployment</div><div class="m">Low</div></div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 33 · Risk Matrix</div><div>7 Risks x Mitigations</div></div>
+</section>
+
+<!-- ===== SLIDE 34 · Key Takeaways (dark) ===== -->
+<section class="slide dark">
+  <div class="chrome"><div>关键总结 · Key Takeaways</div><div>34 / 35</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>Key Takeaways · 核心结论</div>
+    <h2 class="h-xl" style="margin-bottom:1.6vh" data-anim>松川设备 · SEO & SEM 增长蓝图</h2>
+    <div style="display:flex;gap:2vw;flex:1;min-height:0">
+      <div style="flex:1;display:flex;flex-direction:column;gap:1.6vh;justify-content:center">
+        <div class="pillar" data-anim>
+          <div class="t">287 关键词 · 6 层分类</div>
+          <div class="d">87 P0 即时机会，平均 KD 小于 15，3-6 月可排名</div>
+        </div>
+        <div class="pillar" data-anim>
+          <div class="t">最佳入口：预制袋 + 后道包装</div>
+          <div class="d">Premade Pouch (avg KD 2) 和 End-of-Line (KD 2-4) 竞争最低</div>
+        </div>
+        <div class="pillar" data-anim>
+          <div class="t">SEO 评分 2.1 to 6.0+</div>
+          <div class="d">每个维度都有清晰的执行计划，12 个月可达</div>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:1.6vh;justify-content:center">
+        <div class="pillar" data-anim>
+          <div class="t">竞品差距 = 增长杠杆</div>
+          <div class="d">内容深度 + 多语言 + 视频是最大的差异化机会</div>
+        </div>
+        <div class="pillar" data-anim>
+          <div class="t">$59,236/年 · Q4 ROI 3.3-4.0x</div>
+          <div class="d">内容 50% + SEM 33% + 其余 17%，每项投入可量化产出</div>
+        </div>
+        <div class="pillar" data-anim>
+          <div class="t">窗口期 3-6 个月</div>
+          <div class="d">中尾词的首发优势 — 竞品尚未深耕内容领域</div>
+        </div>
+      </div>
+      <div style="width:14vw;flex-shrink:0;display:flex;flex-direction:column;gap:1vh;justify-content:center">
+        <div class="frame-img r-16x9" style="height:14vh"><img src="images/08-factory.jpg" alt="Factory"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 34 · Key Takeaways</div><div>6 Core Conclusions</div></div>
+</section>
+
+<!-- ===== SLIDE 35 · Closing CTA (hero dark) ===== -->
+<section class="slide hero dark">
+  <div class="chrome"><div>行动召唤 · Call to Action</div><div>35 / 35</div></div>
+  <div class="frame" style="display:grid; gap:4vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>The Question</div>
+    <h1 class="h-hero" style="font-size:7vw; line-height:1.15" data-anim>
+      窗口期只有 3-6 个月，今天就开始。
+    </h1>
+    <div style="display:flex;gap:1.6vw;max-width:75vw;margin-top:1.5vh" data-anim>
+      <div class="frame-img r-4x3" style="width:16vw;height:16vh;flex-shrink:0"><img src="images/09-team.jpg" alt="Soontrue Team"></div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1.2vw 1.6vw;align-content:center">
+      <div style="display:flex;align-items:center;gap:.8vw;font-family:var(--sans-zh);font-size:max(13px,.9vw);opacity:.85">
+        <span style="font-family:var(--mono);opacity:.5">01</span> Tech SEO: Schema deployment
+      </div>
+      <div style="display:flex;align-items:center;gap:.8vw;font-family:var(--sans-zh);font-size:max(13px,.9vw);opacity:.85">
+        <span style="font-family:var(--mono);opacity:.5">05</span> Competitor: Full content audit
+      </div>
+      <div style="display:flex;align-items:center;gap:.8vw;font-family:var(--sans-zh);font-size:max(13px,.9vw);opacity:.85">
+        <span style="font-family:var(--mono);opacity:.5">02</span> Content: Keyword mapping to 3 cornerstone articles
+      </div>
+      <div style="display:flex;align-items:center;gap:.8vw;font-family:var(--sans-zh);font-size:max(13px,.9vw);opacity:.85">
+        <span style="font-family:var(--mono);opacity:.5">06</span> Links: HARO outreach setup
+      </div>
+      <div style="display:flex;align-items:center;gap:.8vw;font-family:var(--sans-zh);font-size:max(13px,.9vw);opacity:.85">
+        <span style="font-family:var(--mono);opacity:.5">03</span> SEM: Google Ads campaign launch
+      </div>
+      <div style="display:flex;align-items:center;gap:.8vw;font-family:var(--sans-zh);font-size:max(13px,.9vw);opacity:.85">
+        <span style="font-family:var(--mono);opacity:.5">07</span> Multi-lang: 5 language roadmap
+      </div>
+      <div style="display:flex;align-items:center;gap:.8vw;font-family:var(--sans-zh);font-size:max(13px,.9vw);opacity:.85">
+        <span style="font-family:var(--mono);opacity:.5">04</span> Analytics: GSC + GA4 configuration
+      </div>
+      </div>
+    </div>
+    <div class="meta-row" data-anim>
+      <span>松川设备 · Soontrue Packaging Machinery</span><span>·</span><span>foshansoontrue.com</span>
+    </div>
+  </div>
+  <div class="foot"><div>Now or Never · 窗口期有限</div><div>— 2026 —</div></div>
+</section>
+
+</div>
+
+<div id="nav"></div>
+
+<script>
+const VS = 'attribute vec2 position;void main(){gl_Position=vec4(position,0.0,1.0);}';
+
+const FS_DARK = 'precision highp float;\nuniform vec2 u_res;\nuniform float u_t;\nuniform float u_intensity;\nuniform vec3 u_color;\n\nvoid main(){vec2 r=gl_FragCoord.xy/u_res;vec2 p=r*2.0-1.0;\nfloat t=u_t*.15;\nvec3 col=vec3(0);\nfloat d=length(p);\nfloat a=atan(p.y,p.x);\nfloat w=sin(a*3.0+t*1.3)*.3+.7;\nfloat ring=sin((d*12.0-t*2.0)*3.14159)*.5+.5;\nring*=smoothstep(.9,.3,d);\nring*=smoothstep(.05,.25,d);\ncol+=ring*w*.12;\nfloat haze=exp(-d*1.6)*.18;\ncol+=haze;\nfloat grain=texture2D(u_sampler,r*4.0+u_t*.02).r*.08;\ncol+=grain;\ncol*=u_color;\nfloat vignette=1.0-d*d*.6;\ncol*=vignette;\ngl_FragColor=vec4(col,min(u_intensity,1.0));\n}';
+
+const FS_LIGHT = 'precision highp float;\nuniform vec2 u_res;\nuniform float u_t;\nuniform float u_intensity;\nuniform vec3 u_color;\n\nvoid main(){vec2 r=gl_FragCoord.xy/u_res;vec2 p=r*2.0-1.0;\nfloat t=u_t*.2;\nvec3 col=vec3(0);\nfloat d=length(p);\nfloat a=atan(p.y,p.x);\nfloat spiral=sin(a*5.0-d*8.0+t*2.0)*.5+.5;\nspiral*=smoothstep(.6,.15,d);\nspiral*=smoothstep(.02,.12,d);\ncol+=spiral*.08*u_color;\nfloat glow=exp(-d*2.8)*.15;\ncol+=glow*u_color;\nfloat grain=texture2D(u_sampler,r*3.0+u_t*.015).r*.06;\ncol+=grain;\nfloat vignette=1.0-d*d*.5;\ncol*=vignette;\ngl_FragColor=vec4(col,min(u_intensity,.85));\n}';
+
+
+const mouse={x:0,y:0};
+document.addEventListener('mousemove',e=>{mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1});
+
+function bootGL(canvas,fsSrc){
+  const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false});
+  if(!gl)return null;
+  const vs=gl.createShader(gl.VERTEX_SHADER);gl.shaderSource(vs,VS);gl.compileShader(vs);
+  const fs=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(fs,fsSrc);gl.compileShader(fs);
+  const prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const pos=gl.getAttribLocation(prog,'position');gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+  const u={res:gl.getUniformLocation(prog,'u_res'),t:gl.getUniformLocation(prog,'u_t'),intensity:gl.getUniformLocation(prog,'u_intensity'),color:gl.getUniformLocation(prog,'u_color')};
+  const sampl=gl.getUniformLocation(prog,'u_sampler');
+  const noiseSize=64;const nd=new Uint8Array(noiseSize*noiseSize*4);
+  for(let i=0;i<nd.length;i++)nd[i]=Math.random()*255;
+  const noiseTex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,noiseTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,noiseSize,noiseSize,0,gl.RGBA,gl.UNSIGNED_BYTE,nd);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+  gl.uniform1i(sampl,0);
+  function resize(){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(u.res,canvas.width,canvas.height);
+  }
+  resize();window.addEventListener('resize',resize);
+  return{gl,prog,u,canvas,resize};
+}
+
+const glDark=bootGL(document.getElementById('bg-dark'),FS_DARK);
+const glLight=bootGL(document.getElementById('bg-light'),FS_LIGHT);
+let bgPhase=0;const bgSpeed=.018;
+
+function loop(){
+  requestAnimationFrame(loop);
+  bgPhase+=bgSpeed;
+  if(glDark){
+    glDark.gl.uniform1f(glDark.u.t,bgPhase);
+    glDark.gl.uniform1f(glDark.u.intensity,.35+.08*Math.sin(bgPhase*.6));
+    glDark.gl.uniform3f(glDark.u.color,.3,.54,.8);
+    glDark.gl.drawArrays(glDark.gl.TRIANGLE_STRIP,0,4);
+  }
+  if(glLight){
+    glLight.gl.uniform1f(glLight.u.t,bgPhase);
+    glLight.gl.uniform1f(glLight.u.intensity,.25+.06*Math.sin(bgPhase*.5+1.2));
+    glLight.gl.uniform3f(glLight.u.color,.6,.7,.85);
+    glLight.gl.drawArrays(glLight.gl.TRIANGLE_STRIP,0,4);
+  }
+}
+loop();
+
+const slides=document.querySelectorAll('.slide');
+const deck=document.getElementById('deck');
+const nav=document.getElementById('nav');
+const total=slides.length;
+let idx=0,isAnimating=false,overview=false;
+const dots=[];
+
+for(let i=0;i<total;i++){
+  const d=document.createElement('button');d.className='dot';
+  d.addEventListener('click',()=>go(i));
+  nav.appendChild(d);dots.push(d);
+}
+
+function go(n){
+  if(isAnimating||n<0||n>=total||overview)return;
+  isAnimating=true;idx=n;
+  deck.style.transform='translateX(-'+(idx*100)+'vw)';
+  dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+  const s=slides[idx];
+  document.body.classList.toggle('light-bg',s.classList.contains('light'));
+  setTimeout(()=>{isAnimating=false},950);
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){toggleOverview();return}
+  if(overview)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(idx+1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(idx-1);
+});
+
+let touchStartX=0,touchStartY=0;
+document.addEventListener('touchstart',e=>{
+  touchStartX=e.changedTouches[0].screenX;
+  touchStartY=e.changedTouches[0].screenY;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].screenX-touchStartX;
+  const dy=e.changedTouches[0].screenY-touchStartY;
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40){
+    if(dx<0)go(idx+1);else go(idx-1);
+  }
+},{passive:true});
+
+let wheelTimeout;
+document.addEventListener('wheel',e=>{
+  if(overview)return;
+  clearTimeout(wheelTimeout);
+  wheelTimeout=setTimeout(()=>{
+    if(e.deltaY>20)go(idx+1);
+    else if(e.deltaY<-20)go(idx-1);
+  },120);
+},{passive:true});
+
+function toggleOverview(){
+  overview=!overview;
+  deck.style.transition=overview?'transform .4s cubic-bezier(.77,0,.175,1)':deck.style.transition;
+  if(overview){
+    const scale=Math.min(1,total>0?70/total:.7);
+    deck.style.transform='translateX(0) scale('+scale+')';
+    deck.style.transformOrigin='left center';
+  }else{
+    deck.style.transform='translateX(-'+(idx*100)+'vw) scale(1)';
+    deck.style.transformOrigin='';
+  }
+}
+
+function toggleAcc(id){
+  const item=document.getElementById(id);
+  if(!item)return;
+  const open=item.classList.contains('open');
+  item.closest('.accordion')?.querySelectorAll('.acc-item.open').forEach(el=>{
+    if(el!==item)el.classList.remove('open');
+  });
+  item.classList.toggle('open',!open);
+}
+
+let activeComp=-1;
+function toggleComp(idx){
+  const rows=document.querySelectorAll('.comp-row');
+  const details=document.querySelectorAll('.comp-detail');
+  if(activeComp===idx){
+    rows.forEach(r=>r.classList.remove('active'));
+    details.forEach(d=>d.classList.remove('show'));
+    activeComp=-1;return;
+  }
+  rows.forEach((r,i)=>{
+    r.classList.toggle('active',i===idx);
+  });
+  details.forEach((d,i)=>{
+    d.classList.toggle('show',i===idx);
+  });
+  activeComp=idx;
+}
+
+function switchTab(group,idx){
+  const container=document.querySelector('[data-tabs="'+group+'"]');
+  if(!container)return;
+  container.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===idx);
+  });
+  container.querySelectorAll('.tab-panel').forEach((p,i)=>{
+    p.classList.toggle('active',i===idx);
+  });
+}
+
+document.querySelectorAll('.acc-header').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const item=h.closest('.acc-item');
+    if(item)toggleAcc(item.id);
+  });
+});
+
+const {animate,stagger,scroll,spring,linear,easeInOut}=window.Motion||{};
+
+function pipeAdvance(slides,delay=80){
+  slides.forEach((s,i)=>{
+    const els=s.querySelectorAll('[data-anim]');
+    els.forEach((el,j)=>{
+      const dir=el.dataset.anim||'up';
+      const dur=dir==='up'?.6:.5;
+      const dist=dir==='up'?28:dir==='left'?-24:dir==='right'?24:dir==='line'?16:0;
+      const from={opacity:0,transform:'translateY('+(dir==='up'||dir==='line'?dist:0)+'px)'};
+      if(dir==='left')from.transform='translateX('+dist+'px)';
+      if(dir==='right')from.transform='translateX('+dist+'px)';
+      setTimeout(()=>{
+        el.style.opacity='1';el.style.transform='none';
+      },delay*j+((i>0?400:0)));
+    });
+  });
+}
+
+function playSlide(idx){
+  const s=slides[idx];
+  if(!s)return;
+  const els=s.querySelectorAll('[data-anim]');
+  els.forEach((el,j)=>{
+    const dir=el.dataset.anim||'up';
+    const delay=el.dataset.delay||(j*80);
+    setTimeout(()=>{
+      el.style.opacity='1';el.style.transform='none';
+    },parseInt(delay));
+  });
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.body.classList.add('motion-ready');
+  pipeAdvance(slides);
+});
+
+document.querySelectorAll('[data-animate="pipeline"]').forEach(p=>{
+  const items=p.querySelectorAll('[data-anim]');
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        items.forEach((el,i)=>{
+          setTimeout(()=>{
+            el.style.opacity='1';el.style.transform='none';
+          },i*100);
+        });
+        observer.unobserve(p);
+      }
+    });
+  },{threshold:.3});
+  observer.observe(p);
+});
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<!-- ============ Motion One 动效引擎（本地优先,CDN 兜底） ============ -->
+<script type="module">
+let motion;
+try {
+  motion = await import('./assets/motion.min.js');
+} catch(e1) {
+  try {
+    motion = await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm');
+  } catch(e2) {
+    console.warn('[motion] local + CDN both failed, disabling animations', e1, e2);
+    document.querySelectorAll('[data-anim]').forEach(el=>{el.style.opacity='1';el.style.transform='none'});
+    document.querySelectorAll('[data-animate="pipeline"] [data-anim]').forEach(el=>el.style.opacity='1');
+  }
+}
+
+if(motion){
+  const { animate: _a, stagger: _s } = motion;
+  document.body.classList.add('motion-ready');
+  const EASE = [.22, 1, .36, 1];
+
+  document.querySelectorAll('[data-anim]').forEach((el,i)=>{
+    const d = el.dataset.anim || 'up';
+    const delay = parseInt(el.dataset.delay) || i*80;
+    if(d === 'cascade'){
+      _a(el, {opacity:[0,1], transform:['translateY(28px)','translateY(0)']}, {duration:.55, delay:delay/1e3, easing:EASE, fill:'forwards'});
+    } else if(d === 'hero'){
+      _a(el, {opacity:[0,1], transform:['scale(.96)','scale(1)']}, {duration:.7, delay:delay/1e3, easing:EASE, fill:'forwards'});
+    } else {
+      const dirMap = {up:'translateY(28px)', down:'translateY(-28px)', left:'translateX(-24px)', right:'translateX(24px)'};
+      const from = dirMap[d] || 'translateY(28px)';
+      _a(el, {opacity:[0,1], transform:[from,'translateY(0)']}, {duration:.5, delay:delay/1e3, easing:EASE, fill:'forwards'});
+    }
+  });
+
+  document.querySelectorAll('[data-animate="pipeline"]').forEach(p=>{
+    const items = p.querySelectorAll('[data-anim]');
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          _a(items, {opacity:[0,1], transform:['translateY(16px)','translateY(0)']}, {duration:.4, delay:_s(.06), easing:EASE, fill:'forwards'});
+          obs.unobserve(p);
+        }
+      });
+    }, {threshold:.3});
+    obs.observe(p);
+  });
+}
+
+setTimeout(()=>{try{lucide.createIcons()}catch(e){}},300);
+</script>
+</body>
+</html>
