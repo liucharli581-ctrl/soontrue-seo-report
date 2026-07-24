@@ -1,0 +1,99 @@
+Keyword,KD,Volume/mo,Layer,Priority
+"packaging machine manufacturer",39,500,"L1-Core Commercial",P0
+"packaging machines",39,700,"L1-Core Commercial",P0
+"packaging machine",57,1200,"L1-Core Commercial",P0
+"packaging machinery",26,150,"L1-Core Commercial",P0
+"food packaging machine",45,350,"L1-Core Commercial",P0
+"packing machine",35,400,"L1-Core Commercial",P0
+"industrial packaging machine",30,200,"L1-Core Commercial",P1
+"automatic packaging machine",3,70,"L1-Core Commercial",P1
+"packaging machinery manufacturer",50,200,"L1-Core Commercial",P1
+"packaging equipment",35,300,"L1-Core Commercial",P1
+"packaging machine supplier",35,150,"L1-Core Commercial",P1
+"packaging system",40,200,"L1-Core Commercial",P1
+"packaging solution",30,250,"L1-Core Commercial",P1
+"food packaging machine manufacturers",53,250,"L1-Core Commercial",P2
+"packaging machinery manufacturing",50,200,"L1-Core Commercial",P2
+"packaging machine factory",30,80,"L1-Core Commercial",P2
+"packaging machine wholesale",25,60,"L1-Core Commercial",P2
+"packaging machine China",35,100,"L1-Core Commercial",P2
+"flow wrapper",10,350,"L2A-Flow Wrap",P0
+"flow wrap machine",15,400,"L2A-Flow Wrap",P0
+"horizontal flow wrapping machine",5,150,"L2A-Flow Wrap",P0
+"horizontal flow wrap machine",5,200,"L2A-Flow Wrap",P0
+"flow pack machine",5,200,"L2A-Flow Wrap",P0
+"flow wrapping machine",6,300,"L2A-Flow Wrap",P0
+"hffs",0,200,"L2A-Flow Wrap",P0
+"hffs machine",0,60,"L2A-Flow Wrap",P0
+"automatic flow wrapping machine",4,120,"L2A-Flow Wrap",P0
+"horizontal form fill seal",8,100,"L2A-Flow Wrap",P0
+"flow wrapping equipment",6,100,"L2A-Flow Wrap",P1
+"horizontal packaging machine",8,100,"L2A-Flow Wrap",P1
+"pillow packaging machine",3,80,"L2A-Flow Wrap",P1
+"servo flow wrapper",2,80,"L2A-Flow Wrap",P1
+"multi-lane flow wrapper",1,60,"L2A-Flow Wrap",P1
+"flow pack machine for food",2,50,"L2A-Flow Wrap",P1
+"horizontal form fill seal machine",3,80,"L2A-Flow Wrap",P1
+"candy wrapping machine",2,60,"L2A-Flow Wrap",P1
+"wrapping machine industrial",5,70,"L2A-Flow Wrap",P1
+"flow pack",12,100,"L2A-Flow Wrap",P1
+"continuous flow wrapper",1,40,"L2A-Flow Wrap",P1
+"intermittent flow wrapper",0,30,"L2A-Flow Wrap",P1
+"pillow pack machine",2,50,"L2A-Flow Wrap",P2
+"fin seal wrapper",1,40,"L2A-Flow Wrap",P2
+"lap seal wrapper",1,35,"L2A-Flow Wrap",P2
+"face mask packaging machine",8,80,"L2A-Flow Wrap",P2
+"soap wrapping machine",3,50,"L2A-Flow Wrap",P2
+"chocolate wrapping machine",5,70,"L2A-Flow Wrap",P2
+"ice cream packaging machine",6,60,"L2A-Flow Wrap",P2
+"bread wrapping machine",8,100,"L2A-Flow Wrap",P2
+"vertical form fill seal machine",10,450,"L2B-VFFS",P0
+"vertical form fill seal",20,300,"L2B-VFFS",P0
+"vffs machine",8,350,"L2B-VFFS",P0
+"vffs packaging machine",8,200,"L2B-VFFS",P0
+"vertical packaging machine",17,200,"L2B-VFFS",P0
+"vffs",3,500,"L2B-VFFS",P0
+"vffs packaging",3,150,"L2B-VFFS",P0
+"vffs bagging machine",5,100,"L2B-VFFS",P0
+"vertical packing machine",5,100,"L2B-VFFS",P0
+"vertical bagging machine",3,80,"L2B-VFFS",P0
+"tertiary packaging",2,500,"L3-End-of-Line",P0
+"case packer",3,1300,"L3-End-of-Line",P0
+"case packing machine",4,800,"L3-End-of-Line",P0
+"case erector",2,700,"L3-End-of-Line",P0
+"box erector",25,400,"L3-End-of-Line",P0
+"case sealer",2,600,"L3-End-of-Line",P0
+"cartoning machine",4,400,"L3-End-of-Line",P0
+"palletizing machine",8,350,"L3-End-of-Line",P0
+"tray packing machine",2,200,"L3-End-of-Line",P0
+"shrink wrapping machine",3,300,"L3-End-of-Line",P0
+"biscuit packaging machine",15,200,"L4-Industry Application",P0
+"snack food packaging machine",10,300,"L4-Industry Application",P0
+"bakery packaging machine",8,250,"L4-Industry Application",P0
+"candy packaging machine",5,200,"L4-Industry Application",P0
+"cookie packaging machine",3,350,"L4-Industry Application",P0
+"frozen food packaging machine",12,180,"L4-Industry Application",P0
+"meat packaging machine",8,150,"L4-Industry Application",P0
+"pet food packaging machine",5,100,"L4-Industry Application",P0
+"grain packaging machine",3,50,"L4-Industry Application",P0
+"nut packaging machine",2,80,"L4-Industry Application",P0
+"tea packaging machine",4,100,"L4-Industry Application",P0
+"spice packaging machine",4,50,"L4-Industry Application",P0
+"packaging machine price",10,300,"L6-Question/Info",P0
+"packaging machine cost",8,200,"L6-Question/Info",P0
+"packaging machine for small business",2,150,"L6-Question/Info",P0
+"packaging machine near me",3,100,"L6-Question/Info",P0
+"packaging machine USA",15,200,"L6-Question/Info",P0
+"packaging machine Canada",10,80,"L6-Question/Info",P0
+"packaging machine UK",12,100,"L6-Question/Info",P0
+"flow wrap machine price",4,80,"L6-Question/Info",P0
+"vffs machine price",3,100,"L6-Question/Info",P0
+"case packer price",2,60,"L6-Question/Info",P0
+"what is vffs",2,200,"L6-Question/Info",P0
+"what is flow wrapping",3,150,"L6-Question/Info",P0
+"how does a vffs machine work",2,100,"L6-Question/Info",P0
+"how does a flow wrapper work",1,80,"L6-Question/Info",P0
+"flow wrapper vs vffs",0,50,"L6-Question/Info",P0
+"what is a case packer",1,100,"L6-Question/Info",P0
+"packaging machine types",5,200,"L6-Question/Info",P0
+"how to choose packaging machine",3,120,"L6-Question/Info",P0
